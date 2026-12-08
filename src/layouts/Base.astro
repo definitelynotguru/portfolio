@@ -1,0 +1,177 @@
+---
+import '../styles/global.css';
+import content from '../content.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canvas?: boolean;
+  bootGate?: boolean;
+}
+const {
+  title = 'Parth D',
+  description = content.owner.tagline,
+  canvas = true,
+  bootGate = false,
+} = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const mumbaiClock = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Kolkata',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: true,
+}).format(new Date()).replace(/\s*[AP]M$/i, '');
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const theme = stored === 'light' || stored === 'dark'
+            ? stored
+            : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', theme);
+        } catch (_) { /* no-op */ }
+      })();
+    </script>
+    <script is:inline data-boot-gate={bootGate ? '1' : '0'}>
+      (() => {
+        try {
+          const isGate = document.currentScript && document.currentScript.getAttribute('data-boot-gate') === '1';
+          const hadSeen = !!sessionStorage.getItem('parthos-booted');
+          sessionStorage.setItem('parthos-booted', '1');
+          if (!isGate) return;
+
+          const entries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+          let navType = entries && entries[0] && entries[0].type;
+          if (!navType && performance.navigation) {
+            const legacy = performance.navigation.type;
+            navType = legacy === 1 ? 'reload' : legacy === 2 ? 'back_forward' : 'navigate';
+          }
+          if (navType === 'back_forward') return;
+
+          let isInternalReferrer = false;
+          if (document.referrer) {
+            try {
+              isInternalReferrer = new URL(document.referrer).origin === location.origin;
+            } catch (_) {}
+          }
+
+          if (navType === 'reload' || (!hadSeen && !isInternalReferrer)) {
+            document.documentElement.dataset.boot =
+              window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 'reduced'
+                : 'active';
+          }
+        } catch (_) { /* no-op */ }
+      })();
+    </script>
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" href="/fonts/GeistPixelSquare-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23020202'/><rect x='23' y='5' width='4' height='4' fill='%23EF6F2E'/><text x='15' y='22' font-family='monospace' font-weight='500' font-size='15' fill='%23EEEEEE' text-anchor='middle'>P</text></svg>" />
+    <title>{title}</title>
+  </head>
+  <body data-canvas={canvas ? 'on' : 'off'}>
+    <a href="#main" class="skip">Skip to content</a>
+    {canvas && (
+      <div id="stage" aria-hidden="true">
+        <canvas id="field"></canvas>
+      </div>
+    )}
+    <header class="header-component">
+      <nav class="header-nav" aria-label="Site">
+        <a class="about-link" href="/now" aria-current={currentPath === '/now' ? 'page' : undefined}>now</a>
+        <a class="about-link" href="/about" aria-current={currentPath === '/about' ? 'page' : undefined}>about</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme" aria-pressed="false">
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <line x1="12" y1="2" x2="12" y2="4"/>
+              <line x1="12" y1="20" x2="12" y2="22"/>
+              <line x1="2" y1="12" x2="4" y2="12"/>
+              <line x1="20" y1="12" x2="22" y2="12"/>
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/>
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/>
+              <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/>
+              <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>
+            </g>
+          </svg>
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <div class="container">
+      <main id="main">
+        <slot />
+      </main>
+    </div>
+    <footer class="footer-component">
+      <p class="status" title={`${content.owner.location} · ${content.owner.available}`}>
+        <span class="status-led" aria-hidden="true"></span>
+        <span class="status-text">{content.owner.location}<span class="status-avail"> · {content.owner.available}</span></span>
+        <span class="status-time">· <time data-clock>{mumbaiClock}</time> IST</span>
+      </p>
+      <nav class="socials" aria-label="Elsewhere">
+        {content.socials.map((s) => (
+          <a
+            href={s.url}
+            target={s.url.startsWith('http') ? '_blank' : undefined}
+            rel={s.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >{s.label.toLowerCase()}</a>
+        ))}
+      </nav>
+    </footer>
+    <div id="theme-beam" aria-hidden="true"></div>
+    <slot name="overlay" />
+    <script>
+      import '../scripts/theme.js';
+    </script>
+    <script is:inline>
+      (() => {
+        const clocks = document.querySelectorAll('[data-clock]');
+        if (!clocks.length) return;
+        const fmt = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        });
+        const tick = () => {
+          const now = new Date();
+          const text = fmt.format(now).replace(/\s*[AP]M$/i, '');
+          clocks.forEach((el) => {
+            el.textContent = text;
+            el.setAttribute('datetime', now.toISOString());
+          });
+        };
+        tick();
+        setInterval(tick, 10000);
+      })();
+    </script>
+    {canvas && (
+      <script>
+        import '../scripts/field.js';
+      </script>
+    )}
+  </body>
+</html>

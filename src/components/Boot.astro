@@ -1,0 +1,17 @@
+---
+import { ROTOR_PATH_D } from '../scripts/rotorPath.js';
+---
+<div id="boot" aria-hidden="true">
+  <canvas id="boot-canvas" width="260" height="260"></canvas>
+  <svg
+    id="boot-rotor"
+    viewBox="88 104 430 430"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path d={ROTOR_PATH_D} fill="#FFFFFF" />
+  </svg>
+</div>
+<script>
+  import '../scripts/boot.js';
+</script>

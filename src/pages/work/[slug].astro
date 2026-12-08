@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import content from '../../content.json';
+
+export function getStaticPaths() {
+  return content.projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const items = content.projects;
+const next = items[(items.findIndex((p) => p.slug === project.slug) + 1) % items.length];
+---
+<Base title={`${project.title} — Parth D`} description={project.summary} canvas={false}>
+  <div class="page">
+    <div class="section-wrap">
+      <h2 class="section-title">Work</h2>
+      <header class="page-head">
+        <a class="back" href="/work">work</a>
+        <h1>{project.title}</h1>
+        <p class="lede">{project.summary}</p>
+        <div class="meta-row">
+          <span>{project.role} · {project.year}</span>
+          <span class="tag-list">{project.tags.map((t) => <span class="tag-pill">{t}</span>)}</span>
+        </div>
+        {project.url && (
+          <p class="meta-row">
+            <a class="ext" href={project.url} target="_blank" rel="noopener noreferrer">{project.url.replace('https://', '')} ↗</a>
+          </p>
+        )}
+      </header>
+    </div>
+    <div class="prose">
+      <p>{project.case_study}</p>
+      <blockquote>{project.quote}</blockquote>
+    </div>
+    <div class="next">
+      <p class="kicker">Next</p>
+      <a href={`/work/${next.slug}`}>{next.title} →</a>
+    </div>
+  </div>
+</Base>

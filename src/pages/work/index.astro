@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import content from '../../content.json';
+const { projects } = content;
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+---
+<Base title="Work — Parth D" description="Selected projects by Parth D." canvas={false}>
+  <div class="page">
+    <div class="section-wrap">
+      <h2 class="section-title">Work</h2>
+      <header class="page-head">
+        <a class="back" href="/">index</a>
+        <h1>Work</h1>
+        <p class="lede">Things I built and stand behind.</p>
+      </header>
+    </div>
+    <section class="menu-component">
+      <nav aria-label="All work">
+        <ul class="menu">
+          {projects.map((p, i) => (
+            <li>
+              <a class="menu-row" href={`/work/${p.slug}`}>
+                <span class="index">{pad(i)}</span>
+                <span class="title">{p.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </section>
+  </div>
+</Base>

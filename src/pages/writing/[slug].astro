@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import content from '../../content.json';
+
+export function getStaticPaths() {
+  return content.writing.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+
+const { post } = Astro.props;
+const items = content.writing;
+const next = items[(items.findIndex((p) => p.slug === post.slug) + 1) % items.length];
+const paragraphs = post.body.split('\n\n');
+---
+<Base title={`${post.title} — Parth D`} description={post.dek} canvas={false}>
+  <div class="page">
+    <div class="section-wrap">
+      <h2 class="section-title">Writing</h2>
+      <header class="page-head">
+        <a class="back" href="/writing">writing</a>
+        <h1>{post.title}</h1>
+        <p class="lede">{post.dek}</p>
+        <div class="meta-row">
+          <span>{post.date} · {post.status}</span>
+          <span class="tag-list">{post.tags.map((t) => <span class="tag-pill">{t}</span>)}</span>
+        </div>
+      </header>
+    </div>
+    <div class="prose">
+      {paragraphs.map((para) => <p>{para}</p>)}
+      <blockquote set:html={post.quote} />
+    </div>
+    <div class="next">
+      <p class="kicker">Next</p>
+      <a href={`/writing/${next.slug}`}>{next.title} →</a>
+    </div>
+  </div>
+</Base>

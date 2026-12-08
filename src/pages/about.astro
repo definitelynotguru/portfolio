@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import content from '../content.json';
+const { owner, about } = content;
+---
+<Base title="About — Parth D" description={about} canvas={false}>
+  <div class="page">
+    <div class="section-wrap">
+      <h2 class="section-title">About</h2>
+      <header class="page-head">
+        <a class="back" href="/">index</a>
+        <h1>{owner.name}</h1>
+        <p class="lede">{owner.tagline}</p>
+      </header>
+    </div>
+    <div class="prose">
+      <p>{about}</p>
+      <p class="meta-row"><span>{owner.location}</span><span>{owner.available}</span></p>
+    </div>
+    <div class="section-wrap stack">
+      <h2 class="section-title">Stack</h2>
+      <dl class="stack-list">
+        <div class="stack-row">
+          <dt>languages</dt>
+          <dd>Python, Go, JavaScript, TypeScript, Rust, Lua, C++, Luau, C#, x86 Assembly, Kotlin, SQL, Bash, YAML, PHP, Java</dd>
+        </div>
+        <div class="stack-row">
+          <dt>frontend</dt>
+          <dd>Next.js, TanStack, React, Tailwind CSS, SvelteKit, Astro, Jetpack Compose, PWA, Tauri, MapLibre, Electron</dd>
+        </div>
+        <div class="stack-row">
+          <dt>backend</dt>
+          <dd>Node.js, PostgreSQL, Bun, PocketBase, MongoDB, Redis, Neon, SQLite, PostGIS</dd>
+        </div>
+        <div class="stack-row">
+          <dt>infrastructure</dt>
+          <dd>Docker, Linux, Cloudflare, Grafana, Vercel</dd>
+        </div>
+        <div class="stack-row">
+          <dt>workflow</dt>
+          <dd>OpenCode, Droid, Codex, Git, Alacritty, Cursor, VS Code</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</Base>

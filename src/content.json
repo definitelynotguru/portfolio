@@ -1,0 +1,67 @@
+{
+  "owner": {
+    "name": "Parth D",
+    "initials": "PD",
+    "handle": "@parthd",
+    "tagline": "Engineer, researcher, tinkerer. I build things that compound.",
+    "location": "Mumbai, India",
+    "available": "Open to interesting work"
+  },
+  "now": {
+    "season": "Nov 2026",
+    "items": [
+      "Building a personal site (you are looking at it).",
+      "Studying!",
+      "Helping more people get into the AI space.",
+      "Most likely playing games."
+    ]
+  },
+  "about": "I build software, mostly. I used to do research, now I do engineering. The throughline is that I like things that work well and are made with care. I work on tools, infrastructure, and the occasional strange idea. I am not on most platforms. I am reachable by email.",
+  "writing": [
+    { "slug": "potato-llm", "title": "A tiny LLM that lives on my laptop", "date": "Jun 2026", "dek": "Quantizing a 7B model to run offline without melting the machine. Notes on patience, pruning, and actually useful local AI.", "tags": ["AI", "Local-first", "Notes"], "status": "draft", "quote": "Small, <em>durable</em>, and mine.", "body": "I wanted an assistant that does not phone home. Not for ideology, just for latency. If it needs the cloud, it is not mine.\n\nI took a 7B instruct model and beat it into shape. Quantized to 4-bit, pruned the chat template, and pinned the context to 4k so my fan does not become a jet. The first run was 0.8 tokens per second. Unusable. The second run after a better sampler was 18. Felt like a real program.\n\nWhat it is good for is not what demos show. It is bad at trivia and decent at rewriting my muddled notes. It cleans up a messy paragraph. It turns a ramble into a checklist. It never tries to be clever, because I cut off the part that tries to be clever.\n\nIt lives in a folder called brain/. No installer. No account. I run it with a one-line shell script. That is the whole product. Small, durable, and mine." }
+  ],
+  "socials": [
+    { "label": "GitHub", "url": "https://github.com/definitelynotguru", "handle": "github.com/definitelynotguru" },
+    { "label": "Email", "url": "mailto:despitemeguru@gmail.com", "handle": "despitemeguru@gmail.com" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/parth-dubey-384388393/", "handle": "linkedin.com/in/parth-dubey-384388393" },
+    { "label": "X", "url": "https://x.com/TotallyNotParth", "handle": "x.com/TotallyNotParth" }
+  ],
+  "projects": [
+    {
+      "slug": "gungnir",
+      "title": "Gungnir",
+      "year": "2026",
+      "role": "Sole builder",
+      "summary": "Local-first memory for AI coding agents. Markdown files on disk, provenance on every fact, stale entries flagged instead of silently trusted.",
+      "tags": ["Rust", "CLI", "MCP"],
+      "featured": true,
+      "url": "https://github.com/definitelynotguru/gungnir",
+      "case_study": "Agents start every task from zero, so they re-run failed fixes and contradict old decisions. Gungnir keeps memory as markdown files with YAML frontmatter in scratch, journal, and codex layers under one git-versioned root. It validates provenance at write time as file excerpts with SHA-256 hashes or links to other entries, and verification is a logged state machine. Revisions chain instead of overwriting, and rollback walks to the first verified ancestor, deleting nothing. Search orders hits by verification bucket, resolves supersession chains, and reports coverage. The suite has 59 tests, including a 16-check accuracy bench and an MCP subprocess handshake.",
+      "quote": "One spear, never misses"
+    },
+    {
+      "slug": "recall",
+      "title": "Recall",
+      "year": "2026",
+      "role": "Sole builder",
+      "summary": "Calm notes and reminders for web and Android. Write in Markdown, let the app pull dates out of your text, get nudged when it matters.",
+      "tags": ["Kotlin", "Next.js", "Postgres"],
+      "featured": true,
+      "url": "https://github.com/definitelynotguru/Recall",
+      "case_study": "The web app is the writing desk, a Next.js PWA on Vercel, and the Android app is what actually nudges you, built with Jetpack Compose, Room, and WorkManager against Postgres on Neon. A \"fetch reminders\" command scans a note for dates and time phrases, and detected reminders stay suggestions until you accept them. Notifications can be snoozed or completed from the shade, and clients sync with a dirty-upload model where the server applies ownership checks and last-writer-wins merging. I hashed passwords with bcrypt, rotated refresh tokens, and added Redis-backed rate limiting with an in-memory fallback.",
+      "quote": "Suggestions, not surprises"
+    },
+    {
+      "slug": "factory-autobyok",
+      "title": "Factory Auto BYOK",
+      "year": "2026",
+      "role": "Sole builder",
+      "summary": "A single-page generator for Factory Droid BYOK settings. Paste a provider key, fetch the model list, pick what you want, copy the JSON.",
+      "tags": ["JavaScript", "Zero-dep", "Tool"],
+      "featured": true,
+      "url": "https://github.com/definitelynotguru/factory-autobyok",
+      "case_study": "Factory Droid accepts custom models through a settings.json, and writing that file by hand is fiddly. The page is one HTML file with no dependencies and no build step, hosted on GitHub Pages. Paste a provider API key, it fetches the provider's /models endpoint, you pick the models you want, and it emits JSON you copy into ~/.factory/settings.json. A merge box preserves existing plugins and trusted folders if you already have a settings file. Keys stay in the browser tab, the only network call is to the /models endpoint, and a manual paste path covers providers that block browser CORS.",
+      "quote": "Keys stay in the tab"
+    }
+  ]
+}

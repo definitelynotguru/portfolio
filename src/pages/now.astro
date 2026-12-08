@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import content from '../content.json';
+const { now } = content;
+---
+<Base title={`Now — Parth D`} description={`What Parth D is focused on, ${now.season}.`} canvas={false}>
+  <div class="page">
+    <div class="section-wrap">
+      <h2 class="section-title">Now</h2>
+      <header class="page-head">
+        <a class="back" href="/">index</a>
+        <h1>Now · {now.season}</h1>
+        <p class="lede">What I am focused on right now.</p>
+      </header>
+    </div>
+    <ul class="now-list">
+      {now.items.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</Base>
