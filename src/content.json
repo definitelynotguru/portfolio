@@ -187,61 +187,71 @@
       "repo": "huggingface/transformers.js",
       "what": "Fix: last_token and eos pooling in feature extraction now use the last attended token.",
       "url": "https://github.com/huggingface/transformers.js/pull/1964",
-      "ref": "#1964"
+      "ref": "#1964",
+      "stars": 16487
     },
     {
       "repo": "tokio-rs/tokio",
       "what": "Runtime build returns an error when worker threads cannot be spawned.",
       "url": "https://github.com/tokio-rs/tokio/pull/8752",
-      "ref": "#8752"
+      "ref": "#8752",
+      "stars": 34008
     },
     {
       "repo": "tracel-ai/burn",
       "what": "Fix: mask_fill gradient is reduced to the broadcast input shape.",
       "url": "https://github.com/tracel-ai/burn/pull/6568",
-      "ref": "#6568"
+      "ref": "#6568",
+      "stars": 16413
     },
     {
       "repo": "UKGovernmentBEIS/inspect_ai",
       "what": "Docs: names the sandbox lifecycle methods that receive the sandbox config.",
       "url": "https://github.com/UKGovernmentBEIS/inspect_ai/pull/6688",
-      "ref": "#6688"
+      "ref": "#6688",
+      "stars": 3473
     },
     {
       "repo": "agentclientprotocol/agent-client-protocol",
       "what": "Docs: names the loadSession capability by its wire name.",
       "url": "https://github.com/agentclientprotocol/agent-client-protocol/pull/2940",
-      "ref": "#2940"
+      "ref": "#2940",
+      "stars": 4840
     },
     {
       "repo": "gitbutlerapp/gitbutler",
       "what": "Fix: but branch show --ai uses the configured AI model.",
       "url": "https://github.com/gitbutlerapp/gitbutler/pull/16745",
-      "ref": "#16745"
+      "ref": "#16745",
+      "stars": 22086
     },
     {
       "repo": "can1357/oh-my-pi",
       "what": "Added GMI Cloud as a provider.",
       "url": "https://github.com/can1357/oh-my-pi/pull/5884",
-      "ref": "#5884"
+      "ref": "#5884",
+      "stars": 40753
     },
     {
       "repo": "Emanuele-web04/synara",
       "what": "Added Factory Droid provider support.",
       "url": "https://github.com/Emanuele-web04/synara/pull/290",
-      "ref": "#290"
+      "ref": "#290",
+      "stars": 2432
     },
     {
       "repo": "pydantic/pydantic-ai",
       "what": "Docs for GMI Cloud as an OpenAI-compatible endpoint. I opened the request and tested the docs against the live API. The PR itself was written by their bot.",
       "url": "https://github.com/pydantic/pydantic-ai/pull/16309",
-      "ref": "#16309"
+      "ref": "#16309",
+      "stars": 21603
     },
     {
       "repo": "0sec-labs/0security",
       "what": "19 commits on main. The maintainer landed 18 of them with me as co-author, and one is my own PR.",
       "url": "https://github.com/0sec-labs/0security/pulls?q=is%3Apr+author%3Adefinitelynotguru",
-      "ref": "PRs"
+      "ref": "PRs",
+      "stars": 1808
     }
   ],
   "community": [

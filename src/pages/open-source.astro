@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import content from '../content.json';
 const { opensource } = content;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const formatStars = (n: number) =>
+  n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n);
 ---
 <Base title="Open source — Parth D" description="Merged pull requests and other contributions by Parth D." canvas={false}>
   <div class="page">
@@ -20,7 +22,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
           <div class="stack-row">
             <dt>{o.ref}</dt>
             <dd>
-              <a class="ext" href={o.url} target="_blank" rel="noopener noreferrer">{o.repo} ↗</a>
+              <a class="ext" href={o.url} target="_blank" rel="noopener noreferrer">{o.repo} ↗</a><span class="repo-stars" title={`${o.stars.toLocaleString('en-US')} stars`}>★ {formatStars(o.stars)}</span>
               <br />
               {o.what}
             </dd>

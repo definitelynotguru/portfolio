@@ -658,6 +658,14 @@ ul.plain li { break-inside: avoid; border-bottom: 0; }
   background: var(--orange);
   transition: width 0.24s var(--ease), background-color 0.2s var(--ease);
 }
+.repo-stars {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--subtle);
+  white-space: nowrap;
+  margin-left: 10px;
+}
 .now-list { list-style: none; margin-top: 8px; }
 .now-list li {
   position: relative;
