@@ -7,6 +7,7 @@ import content from '../content.json';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const entries = [
   ...content.projects.map((p) => ({ kind: 'work', href: `${base}work/${p.slug}`, title: p.title, meta: p.year })),
+  { kind: 'open source', href: `${base}open-source`, title: 'Open source', meta: 'Merged PRs' },
   ...content.writing.map((p) => ({ kind: 'writing', href: `${base}writing/${p.slug}`, title: p.title, meta: p.date })),
   ...content.socials.map((s) => ({ kind: 'elsewhere', href: s.url, title: s.label, meta: s.handle })),
 ];

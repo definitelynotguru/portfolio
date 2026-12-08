@@ -6,6 +6,7 @@ import content from '../content.json';
 const { owner, now, projects, writing, socials, about } = content;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const pad = (n: number) => String(n + 1).padStart(2, '0');
+const elsewhereStep = pad(writing.length > 0 ? 4 : 3);
 ---
 <Base title="Parth D" description={owner.tagline} canvas={true} bootGate={true}>
   <Boot slot="overlay" />
@@ -32,7 +33,22 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   </section>
 
   <section class="menu-component">
-    <h2 class="section-title" data-step="03">Writing</h2>
+    <h2 class="section-title" data-step="03">Open source</h2>
+    <nav aria-label="Open source">
+      <ul class="menu">
+        <li>
+          <a class="menu-row" href={`${base}open-source`}>
+            <span class="index">01</span>
+            <span class="title">Merged pull requests</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </section>
+
+  {writing.length > 0 && (
+  <section class="menu-component">
+    <h2 class="section-title" data-step="04">Writing</h2>
     <nav aria-label="Writing">
       <ul class="menu">
         {writing.map((p, i) => (
@@ -46,9 +62,10 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
       </ul>
     </nav>
   </section>
+  )}
 
   <section class="menu-component">
-    <h2 class="section-title" data-step="04">Elsewhere</h2>
+    <h2 class="section-title" data-step={elsewhereStep}>Elsewhere</h2>
     <nav aria-label="Elsewhere">
       <ul class="menu">
         {socials.map((s, i) => (
