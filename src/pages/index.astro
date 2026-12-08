@@ -4,9 +4,9 @@ import Boot from '../components/Boot.astro';
 import content from '../content.json';
 
 const { owner, now, projects, writing, socials, about } = content;
-const elsewhereStep = String(writing.length ? 5 : 4).padStart(2, '0');
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const pad = (n: number) => String(n + 1).padStart(2, '0');
+const elsewhereStep = pad(writing.length > 0 ? 4 : 3);
 ---
 <Base title="Parth D" description={owner.tagline} canvas={true} bootGate={true}>
   <Boot slot="overlay" />

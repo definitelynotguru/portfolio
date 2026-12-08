@@ -15,7 +15,12 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
         <p class="lede">Notes, essays, and field reports.</p>
       </header>
     </div>
-    {writing.length === 0 && <p class="prose">Nothing published yet.</p>}
+    {writing.length === 0 && (
+      <div class="prose">
+        <p>Nothing published yet.</p>
+      </div>
+    )}
+    {writing.length > 0 && (
     <section class="menu-component">
       <nav aria-label="All writing">
         <ul class="menu">
@@ -30,5 +35,6 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
         </ul>
       </nav>
     </section>
+    )}
   </div>
 </Base>
