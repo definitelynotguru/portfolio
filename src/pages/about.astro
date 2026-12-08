@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import content from '../content.json';
-const { owner, about } = content;
+const { owner, about, community } = content;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <Base title="About — Parth D" description={about} canvas={false}>
@@ -17,6 +17,17 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <div class="prose">
       <p>{about}</p>
       <p class="meta-row"><span>{owner.location}</span><span>{owner.available}</span></p>
+    </div>
+    <div class="section-wrap stack">
+      <h2 class="section-title">Community</h2>
+      <dl class="stack-list">
+        {community.map((c) => (
+          <div class="stack-row">
+            <dt>{c.label}</dt>
+            <dd>{c.what}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
     <div class="section-wrap stack">
       <h2 class="section-title">Stack</h2>

@@ -2,29 +2,45 @@
   "owner": {
     "name": "Parth D",
     "initials": "PD",
-    "handle": "@parthd",
-    "tagline": "Engineer, researcher, tinkerer. I build things that compound.",
+    "handle": "@TotallyNotParth",
+    "tagline": "Student developer in Mumbai. I build tools for AI coding agents and send fixes to open source projects.",
     "location": "Mumbai, India",
-    "available": "Open to interesting work"
+    "available": "Open to remote internships"
   },
   "now": {
-    "season": "Nov 2026",
+    "season": "Dec 2026",
     "items": [
-      "Building a personal site (you are looking at it).",
+      "Looking for a remote internship at an early-stage startup.",
+      "Part of the Capy ambassador program, accepted in December.",
+      "Sending fixes and docs to open source projects. The merged ones are on the open source page.",
       "Studying!",
       "Helping more people get into the AI space.",
       "Most likely playing games."
     ]
   },
-  "about": "I build software, mostly. I used to do research, now I do engineering. The throughline is that I like things that work well and are made with care. I work on tools, infrastructure, and the occasional strange idea. I am not on most platforms. I am reachable by email.",
-  "writing": [
-    { "slug": "potato-llm", "title": "A tiny LLM that lives on my laptop", "date": "Jun 2026", "dek": "Quantizing a 7B model to run offline without melting the machine. Notes on patience, pruning, and actually useful local AI.", "tags": ["AI", "Local-first", "Notes"], "status": "draft", "quote": "Small, <em>durable</em>, and mine.", "body": "I wanted an assistant that does not phone home. Not for ideology, just for latency. If it needs the cloud, it is not mine.\n\nI took a 7B instruct model and beat it into shape. Quantized to 4-bit, pruned the chat template, and pinned the context to 4k so my fan does not become a jet. The first run was 0.8 tokens per second. Unusable. The second run after a better sampler was 18. Felt like a real program.\n\nWhat it is good for is not what demos show. It is bad at trivia and decent at rewriting my muddled notes. It cleans up a messy paragraph. It turns a ramble into a checklist. It never tries to be clever, because I cut off the part that tries to be clever.\n\nIt lives in a folder called brain/. No installer. No account. I run it with a one-line shell script. That is the whole product. Small, durable, and mine." }
-  ],
+  "about": "I build software, mostly. I like things that work well and are made with care. I work on tools, infrastructure, and the occasional strange idea. You can find me on GitHub, X, and LinkedIn, and email is the quickest way to reach me.",
+  "writing": [],
   "socials": [
-    { "label": "GitHub", "url": "https://github.com/definitelynotguru", "handle": "github.com/definitelynotguru" },
-    { "label": "Email", "url": "mailto:despitemeguru@gmail.com", "handle": "despitemeguru@gmail.com" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/parth-dubey-384388393/", "handle": "linkedin.com/in/parth-dubey-384388393" },
-    { "label": "X", "url": "https://x.com/TotallyNotParth", "handle": "x.com/TotallyNotParth" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/definitelynotguru",
+      "handle": "github.com/definitelynotguru"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:despitemeguru@gmail.com",
+      "handle": "despitemeguru@gmail.com"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/parth-dubey-384388393/",
+      "handle": "linkedin.com/in/parth-dubey-384388393"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/TotallyNotParth",
+      "handle": "x.com/TotallyNotParth"
+    }
   ],
   "projects": [
     {
@@ -33,11 +49,30 @@
       "year": "2026",
       "role": "Sole builder",
       "summary": "Local-first memory for AI coding agents. Markdown files on disk, provenance on every fact, stale entries flagged instead of silently trusted.",
-      "tags": ["Rust", "CLI", "MCP"],
+      "tags": [
+        "Rust",
+        "CLI",
+        "MCP"
+      ],
       "featured": true,
       "url": "https://github.com/definitelynotguru/gungnir",
-      "case_study": "Agents start every task from zero, so they re-run failed fixes and contradict old decisions. Gungnir keeps memory as markdown files with YAML frontmatter in scratch, journal, and codex layers under one git-versioned root. It validates provenance at write time as file excerpts with SHA-256 hashes or links to other entries, and verification is a logged state machine. Revisions chain instead of overwriting, and rollback walks to the first verified ancestor, deleting nothing. Search orders hits by verification bucket, resolves supersession chains, and reports coverage. The suite has 59 tests, including a 16-check accuracy bench and an MCP subprocess handshake.",
+      "case_study": "Agents start every task from zero, so they re-run failed fixes and contradict old decisions. Gungnir keeps memory as markdown files with YAML frontmatter in scratch, journal, and codex layers under one git-versioned root. It validates provenance at write time as file excerpts with SHA-256 hashes or links to other entries, and verification is a logged state machine. Revisions chain instead of overwriting, and rollback walks to the first verified ancestor, deleting nothing. Search orders hits by verification bucket, resolves supersession chains, and reports coverage. The MCP server has 18 tools. Recall can use a local embedding model for semantic search, as an opt-in build feature. Conflict detection flags entries that disagree so a human can resolve them, and an audit view reads entries like git log, diff, and blame. The suite has 432 tests, including a 19-check accuracy bench and an MCP subprocess handshake.",
       "quote": "One spear, never misses"
+    },
+    {
+      "slug": "modelrouter",
+      "title": "ModelRouter",
+      "year": "2026",
+      "role": "Sole builder",
+      "summary": "Auto model routing that runs on the client, for coding agents. You stop choosing between an expensive model and a cheap one on every message. An offline Python harness tests the routing.",
+      "tags": [
+        "TypeScript",
+        "Python",
+        "Eval"
+      ],
+      "url": "https://github.com/definitelynotguru/ModelRouter",
+      "case_study": "A weekend project. I wanted an auto mode for a coding agent CLI, so I copied the shape of what commercial agents seem to do and wrote my own version. The TypeScript core turns the conversation history into signals, asks a small model to score a few fixed tiers, and picks one with a selector. Any tier scoring 0.7 or higher counts as viable and the cheapest viable tier wins. If none qualifies, the highest score wins. Turns with images zero out the tiers that can't take attachments, and the result is cached for the session. Everything runs on the client, with no routing service. A Python port of the selector and prompt builder runs offline with no network or API keys, so I can test routing without paying for classifier calls. It is not production code.",
+      "quote": "Cheapest model that can do the job"
     },
     {
       "slug": "recall",
@@ -45,7 +80,11 @@
       "year": "2026",
       "role": "Sole builder",
       "summary": "Calm notes and reminders for web and Android. Write in Markdown, let the app pull dates out of your text, get nudged when it matters.",
-      "tags": ["Kotlin", "Next.js", "Postgres"],
+      "tags": [
+        "Kotlin",
+        "Next.js",
+        "Postgres"
+      ],
       "featured": true,
       "url": "https://github.com/definitelynotguru/Recall",
       "case_study": "The web app is the writing desk, a Next.js PWA on Vercel, and the Android app is what actually nudges you, built with Jetpack Compose, Room, and WorkManager against Postgres on Neon. A \"fetch reminders\" command scans a note for dates and time phrases, and detected reminders stay suggestions until you accept them. Notifications can be snoozed or completed from the shade, and clients sync with a dirty-upload model where the server applies ownership checks and last-writer-wins merging. I hashed passwords with bcrypt, rotated refresh tokens, and added Redis-backed rate limiting with an in-memory fallback.",
@@ -57,11 +96,170 @@
       "year": "2026",
       "role": "Sole builder",
       "summary": "A single-page generator for Factory Droid BYOK settings. Paste a provider key, fetch the model list, pick what you want, copy the JSON.",
-      "tags": ["JavaScript", "Zero-dep", "Tool"],
+      "tags": [
+        "JavaScript",
+        "Zero-dep",
+        "Tool"
+      ],
       "featured": true,
       "url": "https://github.com/definitelynotguru/factory-autobyok",
       "case_study": "Factory Droid accepts custom models through a settings.json, and writing that file by hand is fiddly. The page is one HTML file with no dependencies and no build step, hosted on GitHub Pages. Paste a provider API key, it fetches the provider's /models endpoint, you pick the models you want, and it emits JSON you copy into ~/.factory/settings.json. A merge box preserves existing plugins and trusted folders if you already have a settings file. Keys stay in the browser tab, the only network call is to the /models endpoint, and a manual paste path covers providers that block browser CORS.",
       "quote": "Keys stay in the tab"
+    },
+    {
+      "slug": "transfer-value-predictor",
+      "title": "Transfer Value Predictor",
+      "year": "2026",
+      "role": "Sole builder",
+      "summary": "A study of how well a linear model predicts reported Premier League transfer fees, and where it gets them wrong.",
+      "tags": [
+        "Python",
+        "scikit-learn",
+        "Statistics"
+      ],
+      "url": "https://github.com/definitelynotguru/transfer-value-predictor",
+      "case_study": "The question is how much of a reported transfer fee can recent Premier League minutes, age, and position explain. The data is 694 transfers from Transfermarkt, split by date. 480 transfers before 2024-05-20 are for training and the 214 after are for testing. Cross-validation inside the training window picked a plain linear regression on log1p(fee) before the test set was scored. On the test set its mean absolute error is €11.20m, about €4m better than predicting the train mean, the train median, or the median by position, and a paired bootstrap interval excludes zero. It is still off by €11m on an average transfer, under-predicts 70% of test transfers, and misses some elite forwards by €45m to €65m. The README lists the five worst misses, and a follow-up written after the holdout is labelled as such so the headline numbers stay as first run.",
+      "quote": "Better than the baselines, still wrong"
+    },
+    {
+      "slug": "macro-daemon",
+      "title": "macro-daemon",
+      "year": "2026",
+      "role": "Builder",
+      "summary": "A Linux macro daemon. Triggers come from evdev, keys are injected through uinput, and macros use a vendor-neutral format.",
+      "tags": [
+        "Rust",
+        "evdev",
+        "uinput"
+      ],
+      "url": "https://github.com/definitelynotguru/macro-daemon",
+      "case_study": "It replays the macro model of a commercial peripheral suite without the hardware: the event schema, pacing, repeat rules, and HID key codes. The original engine only runs on the device, so this is a reimplementation of its data model and timing with a virtual device in its place. Triggers come from evdev and keys are injected through uinput. A Rune editor edits the profiles, and a small MCP server lets an agent resolve key names, write hold timings, and validate a profile. The daemon package has 62 tests that run with no root access and no input devices.",
+      "quote": "No device needed to test it"
+    },
+    {
+      "slug": "lunex",
+      "title": "Lunex",
+      "year": "2026",
+      "role": "Sole builder",
+      "summary": "A Lua interpreter that runs in the browser, built to be inspected. It shows the AST, the bytecode, and the register VM as it runs. A second page has an 8-bit CPU emulator.",
+      "tags": [
+        "TypeScript",
+        "Vite",
+        "Lua"
+      ],
+      "url": "https://github.com/definitelynotguru/Lunex",
+      "case_study": "An educational remake of the Lua 5.2 core. Source goes through a lexer, a parser, and a bytecode compiler into a register VM. The playground shows the AST, the disassembly, and the locals while you step through. The second page is an 8-bit CPU with an assembler and a debugger for registers, flags, memory, and breakpoints, which works from the bottom up where the interpreter works from the top down. Tests run on vitest. It is not a drop-in replacement for PUC-Rio Lua. Coroutines are incomplete and Lua patterns are approximated with JavaScript regexes, and the README lists the gaps.",
+      "quote": "Not faster than LuaJIT, and says so"
+    },
+    {
+      "slug": "droidcast",
+      "title": "droidcast",
+      "year": "2026",
+      "role": "Sole builder",
+      "summary": "Stream an Android emulator to the browser and control it from there. It talks to the device over adb, so nothing is installed on it.",
+      "tags": [
+        "TypeScript",
+        "adb",
+        "MCP"
+      ],
+      "case_study": "Run droidcast and it streams every online Android emulator to a browser tab, booting an AVD if none is running. The preview is live H.264 with an MJPEG fallback. The browser sends touch, pinch, keys, scroll, text, and rotation back through adb. The CLI can also find and tap a UI element by its text or id, wait for a screen, and set emulator state such as GPS, network, battery, and snapshots. An MCP server and a typed SDK expose the same controls to agents, and event logs can be recorded and replayed. The source is private.",
+      "quote": "npx serve, for emulators"
+    }
+  ],
+  "drafts": [
+    {
+      "slug": "potato-llm",
+      "title": "A tiny LLM that lives on my laptop",
+      "date": "Jun 2026",
+      "dek": "Quantizing a 7B model to run offline without melting the machine. Notes on patience, pruning, and actually useful local AI.",
+      "tags": [
+        "AI",
+        "Local-first",
+        "Notes"
+      ],
+      "status": "draft",
+      "quote": "Small, <em>durable</em>, and mine.",
+      "body": "I wanted an assistant that does not phone home. Not for ideology, just for latency. If it needs the cloud, it is not mine.\n\nI took a 7B instruct model and beat it into shape. Quantized to 4-bit, pruned the chat template, and pinned the context to 4k so my fan does not become a jet. The first run was 0.8 tokens per second. Unusable. The second run after a better sampler was 18. Felt like a real program.\n\nWhat it is good for is not what demos show. It is bad at trivia and decent at rewriting my muddled notes. It cleans up a messy paragraph. It turns a ramble into a checklist. It never tries to be clever, because I cut off the part that tries to be clever.\n\nIt lives in a folder called brain/. No installer. No account. I run it with a one-line shell script. That is the whole product. Small, durable, and mine."
+    }
+  ],
+  "opensource": [
+    {
+      "repo": "huggingface/transformers.js",
+      "what": "Fix: last_token and eos pooling in feature extraction now use the last attended token.",
+      "url": "https://github.com/huggingface/transformers.js/pull/1964",
+      "ref": "#1964"
+    },
+    {
+      "repo": "tokio-rs/tokio",
+      "what": "Runtime build returns an error when worker threads cannot be spawned.",
+      "url": "https://github.com/tokio-rs/tokio/pull/8752",
+      "ref": "#8752"
+    },
+    {
+      "repo": "tracel-ai/burn",
+      "what": "Fix: mask_fill gradient is reduced to the broadcast input shape.",
+      "url": "https://github.com/tracel-ai/burn/pull/6568",
+      "ref": "#6568"
+    },
+    {
+      "repo": "UKGovernmentBEIS/inspect_ai",
+      "what": "Docs: names the sandbox lifecycle methods that receive the sandbox config.",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/pull/6688",
+      "ref": "#6688"
+    },
+    {
+      "repo": "agentclientprotocol/agent-client-protocol",
+      "what": "Docs: names the loadSession capability by its wire name.",
+      "url": "https://github.com/agentclientprotocol/agent-client-protocol/pull/2940",
+      "ref": "#2940"
+    },
+    {
+      "repo": "gitbutlerapp/gitbutler",
+      "what": "Fix: but branch show --ai uses the configured AI model.",
+      "url": "https://github.com/gitbutlerapp/gitbutler/pull/16745",
+      "ref": "#16745"
+    },
+    {
+      "repo": "can1357/oh-my-pi",
+      "what": "Added GMI Cloud as a provider.",
+      "url": "https://github.com/can1357/oh-my-pi/pull/5884",
+      "ref": "#5884"
+    },
+    {
+      "repo": "Emanuele-web04/synara",
+      "what": "Added Factory Droid provider support.",
+      "url": "https://github.com/Emanuele-web04/synara/pull/290",
+      "ref": "#290"
+    },
+    {
+      "repo": "pydantic/pydantic-ai",
+      "what": "Docs for GMI Cloud as an OpenAI-compatible endpoint. I opened the request and tested the docs against the live API. The PR itself was written by their bot.",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/16309",
+      "ref": "#16309"
+    },
+    {
+      "repo": "0sec-labs/0security",
+      "what": "19 commits on main. The maintainer landed 18 of them with me as co-author, and one is my own PR.",
+      "url": "https://github.com/0sec-labs/0security/pulls?q=is%3Apr+author%3Adefinitelynotguru",
+      "ref": "PRs"
+    }
+  ],
+  "community": [
+    {
+      "label": "GMI Cloud",
+      "what": "Ambassador"
+    },
+    {
+      "label": "Factory",
+      "what": "Guild member since Sept 2026"
+    },
+    {
+      "label": "Capy",
+      "what": "Ambassador, accepted Dec 2026"
+    },
+    {
+      "label": "Setu",
+      "what": "Open Banking Developer Challenge, top 5% finalist"
     }
   ]
 }

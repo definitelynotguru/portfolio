@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import content from '../content.json';
+const { opensource } = content;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="Open source — Parth D" description="Merged pull requests and other contributions by Parth D." canvas={false}>
+  <div class="page">
+    <div class="section-wrap">
+      <h2 class="section-title">Open source</h2>
+      <header class="page-head">
+        <a class="back" href={base}>index</a>
+        <h1>Open source</h1>
+        <p class="lede">Pull requests that were merged, with a link to each one.</p>
+      </header>
+    </div>
+    <div class="section-wrap stack">
+      <dl class="stack-list">
+        {opensource.map((o) => (
+          <div class="stack-row">
+            <dt>{o.ref}</dt>
+            <dd>
+              <a class="ext" href={o.url} target="_blank" rel="noopener noreferrer">{o.repo} ↗</a>
+              <br />
+              {o.what}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</Base>
