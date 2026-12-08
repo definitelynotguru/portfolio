@@ -184,6 +184,41 @@
   ],
   "opensource": [
     {
+      "repo": "pydantic/genai-prices",
+      "what": "Fix: Cohere command-r and command-r-plus aliases now price at their 03-2024 and 04-2024 snapshot rates, and the dated snapshot IDs resolve instead of raising LookupError.",
+      "url": "https://github.com/pydantic/genai-prices/pull/963",
+      "ref": "#963",
+      "stars": 432
+    },
+    {
+      "repo": "lance-format/lance",
+      "what": "Fix: ShardedBatchSampler now returns after the unrandomized filtered scan, so it no longer reseeds Python's global random module.",
+      "url": "https://github.com/lance-format/lance/pull/11323",
+      "ref": "#11323",
+      "stars": 7434
+    },
+    {
+      "repo": "huggingface/text-embeddings-inference",
+      "what": "Fix: pair truncation now gives the longer input the character budget the shorter input did not use, instead of cutting both sides in half.",
+      "url": "https://github.com/huggingface/text-embeddings-inference/pull/992",
+      "ref": "#992",
+      "stars": 5160
+    },
+    {
+      "repo": "lancedb/lancedb",
+      "what": "Docs: Hamming distance works for binary vectors without an index; IVF_FLAT is only needed for indexed Hamming search.",
+      "url": "https://github.com/lancedb/lancedb/pull/5198",
+      "ref": "#5198",
+      "stars": 12061
+    },
+    {
+      "repo": "mozilla-ai/any-llm",
+      "what": "Fix: streamed Hugging Face choices keep the provider's index instead of being renumbered by position in the chunk.",
+      "url": "https://github.com/mozilla-ai/any-llm/pull/1668",
+      "ref": "#1668",
+      "stars": 2279
+    },
+    {
       "repo": "huggingface/transformers.js",
       "what": "Fix: last_token and eos pooling in feature extraction now use the last attended token.",
       "url": "https://github.com/huggingface/transformers.js/pull/1964",
@@ -247,11 +282,18 @@
       "stars": 21603
     },
     {
+      "repo": "arm64be/nous-proxy",
+      "what": "Fix: agent_key_usable now returns the correct usable state, and a failed token refresh falls back to a still-valid agent key instead of crashing startup with HTTP 500.",
+      "url": "https://github.com/arm64be/nous-proxy/pull/2",
+      "ref": "#2",
+      "stars": 6
+    },
+    {
       "repo": "0sec-labs/0security",
-      "what": "19 commits on main. The maintainer landed 18 of them with me as co-author, and one is my own PR.",
-      "url": "https://github.com/0sec-labs/0security/pulls?q=is%3Apr+author%3Adefinitelynotguru",
-      "ref": "PRs",
-      "stars": 1808
+      "what": "A live Linux bubblewrap test proves the sandbox programs allowlist allows cat and denies ls, alongside earlier direct commits with me as co-author.",
+      "url": "https://github.com/0sec-labs/0security/pull/868",
+      "ref": "#868",
+      "stars": 1810
     }
   ],
   "community": [
