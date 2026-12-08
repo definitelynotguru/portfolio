@@ -9,13 +9,14 @@ export function getStaticPaths() {
 const { project } = Astro.props;
 const items = content.projects;
 const next = items[(items.findIndex((p) => p.slug === project.slug) + 1) % items.length];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <Base title={`${project.title} — Parth D`} description={project.summary} canvas={false}>
   <div class="page">
     <div class="section-wrap">
       <h2 class="section-title">Work</h2>
       <header class="page-head">
-        <a class="back" href="/work">work</a>
+        <a class="back" href={`${base}work`}>work</a>
         <h1>{project.title}</h1>
         <p class="lede">{project.summary}</p>
         <div class="meta-row">
@@ -35,7 +36,7 @@ const next = items[(items.findIndex((p) => p.slug === project.slug) + 1) % items
     </div>
     <div class="next">
       <p class="kicker">Next</p>
-      <a href={`/work/${next.slug}`}>{next.title} →</a>
+      <a href={`${base}work/${next.slug}`}>{next.title} →</a>
     </div>
   </div>
 </Base>

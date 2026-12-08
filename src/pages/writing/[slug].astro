@@ -10,13 +10,14 @@ const { post } = Astro.props;
 const items = content.writing;
 const next = items[(items.findIndex((p) => p.slug === post.slug) + 1) % items.length];
 const paragraphs = post.body.split('\n\n');
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <Base title={`${post.title} — Parth D`} description={post.dek} canvas={false}>
   <div class="page">
     <div class="section-wrap">
       <h2 class="section-title">Writing</h2>
       <header class="page-head">
-        <a class="back" href="/writing">writing</a>
+        <a class="back" href={`${base}writing`}>writing</a>
         <h1>{post.title}</h1>
         <p class="lede">{post.dek}</p>
         <div class="meta-row">
@@ -31,7 +32,7 @@ const paragraphs = post.body.split('\n\n');
     </div>
     <div class="next">
       <p class="kicker">Next</p>
-      <a href={`/writing/${next.slug}`}>{next.title} →</a>
+      <a href={`${base}writing/${next.slug}`}>{next.title} →</a>
     </div>
   </div>
 </Base>

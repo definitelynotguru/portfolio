@@ -2,13 +2,14 @@
 import Base from '../layouts/Base.astro';
 import content from '../content.json';
 const { owner, about } = content;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <Base title="About — Parth D" description={about} canvas={false}>
   <div class="page">
     <div class="section-wrap">
       <h2 class="section-title">About</h2>
       <header class="page-head">
-        <a class="back" href="/">index</a>
+        <a class="back" href={base}>index</a>
         <h1>{owner.name}</h1>
         <p class="lede">{owner.tagline}</p>
       </header>

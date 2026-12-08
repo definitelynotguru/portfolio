@@ -4,6 +4,7 @@ import Boot from '../components/Boot.astro';
 import content from '../content.json';
 
 const { owner, now, projects, writing, socials, about } = content;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const pad = (n: number) => String(n + 1).padStart(2, '0');
 ---
 <Base title="Parth D" description={owner.tagline} canvas={true} bootGate={true}>
@@ -20,7 +21,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
       <ul class="menu">
         {projects.map((p, i) => (
           <li>
-            <a class="menu-row" href={`/work/${p.slug}`}>
+            <a class="menu-row" href={`${base}work/${p.slug}`}>
               <span class="index">{pad(i)}</span>
               <span class="title">{p.title}</span>
             </a>
@@ -36,7 +37,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
       <ul class="menu">
         {writing.map((p, i) => (
           <li>
-            <a class="menu-row" href={`/writing/${p.slug}`}>
+            <a class="menu-row" href={`${base}writing/${p.slug}`}>
               <span class="index">{pad(i)}</span>
               <span class="title">{p.title}</span>
             </a>

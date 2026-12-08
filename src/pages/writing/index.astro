@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import content from '../../content.json';
 const { writing } = content;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const pad = (n: number) => String(n + 1).padStart(2, '0');
 ---
 <Base title="Writing — Parth D" description="Notes and essays by Parth D." canvas={false}>
@@ -9,7 +10,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
     <div class="section-wrap">
       <h2 class="section-title">Writing</h2>
       <header class="page-head">
-        <a class="back" href="/">index</a>
+        <a class="back" href={base}>index</a>
         <h1>Writing</h1>
         <p class="lede">Notes, essays, and field reports.</p>
       </header>
@@ -19,7 +20,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
         <ul class="menu">
           {writing.map((p, i) => (
             <li>
-              <a class="menu-row" href={`/writing/${p.slug}`}>
+              <a class="menu-row" href={`${base}writing/${p.slug}`}>
                 <span class="index">{pad(i)}</span>
                 <span class="title">{p.title}</span>
               </a>

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <Base title="Not found — Parth D" description="This page does not exist." canvas={false}>
   <div class="page">
@@ -8,7 +9,7 @@ import Base from '../layouts/Base.astro';
       <header class="page-head">
         <h1>Nothing here.</h1>
         <p class="lede">The page is gone or never existed.</p>
-        <p class="meta-row"><a class="back" href="/">back to index</a></p>
+        <p class="meta-row"><a class="back" href={base}>back to index</a></p>
       </header>
     </div>
   </div>

@@ -4,9 +4,10 @@ import content from '../content.json';
 
 // Uniform Entry registry: projects + writing as one searchable index.
 // One content.json import feeds every list; no per-kind conditionals.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const entries = [
-  ...content.projects.map((p) => ({ kind: 'work', href: `/work/${p.slug}`, title: p.title, meta: p.year })),
-  ...content.writing.map((p) => ({ kind: 'writing', href: `/writing/${p.slug}`, title: p.title, meta: p.date })),
+  ...content.projects.map((p) => ({ kind: 'work', href: `${base}work/${p.slug}`, title: p.title, meta: p.year })),
+  ...content.writing.map((p) => ({ kind: 'writing', href: `${base}writing/${p.slug}`, title: p.title, meta: p.date })),
   ...content.socials.map((s) => ({ kind: 'elsewhere', href: s.url, title: s.label, meta: s.handle })),
 ];
 const pad = (n: number) => String(n + 1).padStart(2, '0');
@@ -16,7 +17,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
     <div class="section-wrap">
       <h2 class="section-title">Index</h2>
       <header class="page-head">
-        <a class="back" href="/">index</a>
+        <a class="back" href={base}>index</a>
         <h1>Index of everything</h1>
         <p class="lede">Every entry on this site, in one list.</p>
       </header>
@@ -24,8 +25,8 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
     <section class="menu-component">
       <nav aria-label="Everything">
         <ul class="menu">
-          <li><a class="menu-row" href="/about"><span class="index">{pad(0)}</span><span class="title">About</span></a></li>
-          <li><a class="menu-row" href="/now"><span class="index">{pad(1)}</span><span class="title">Now · {content.now.season}</span></a></li>
+          <li><a class="menu-row" href={`${base}about`}><span class="index">{pad(0)}</span><span class="title">About</span></a></li>
+          <li><a class="menu-row" href={`${base}now`}><span class="index">{pad(1)}</span><span class="title">Now · {content.now.season}</span></a></li>
           {entries.map((e, i) => (
             <li>
               <a class="menu-row" href={e.href}>
