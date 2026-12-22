@@ -1,5 +1,6 @@
 ---
 import content from '../content.json';
+import { page } from '../site';
 import DotText from './DotText.astro';
 
 const { owner, socials } = content;
@@ -15,6 +16,7 @@ const elsewhere = socials.filter((s) => s !== email);
       {elsewhere.map((s) => (
         <li><a class="link" href={s.url} target="_blank" rel="me noopener">{s.label}</a></li>
       ))}
+      <li><a class="link" href={page('index-of-everything')}>Index of everything</a></li>
     </ul>
   </div>
 </footer>
@@ -45,6 +47,7 @@ const elsewhere = socials.filter((s) => s !== email);
   }
   ul {
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 8px 24px;
   }
 </style>

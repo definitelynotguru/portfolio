@@ -146,15 +146,12 @@ const elsewhere = socials.filter((s) => s !== email);
     grid-area: 1 / 1;
     max-width: 50ch;
     text-wrap: pretty;
-    transition: opacity 160ms ease;
-  }
-  .reading,
-  .opening[data-reading] .tagline {
     opacity: 0;
-    transition: none;
   }
-  .opening[data-reading] .reading {
+  .opening[data-reading] .reading,
+  .opening:not([data-reading]) .tagline {
     opacity: 1;
+    transition: opacity 160ms ease;
   }
 
   .file {
@@ -189,9 +186,6 @@ const elsewhere = socials.filter((s) => s !== email);
     align-items: center;
     gap: 16px;
     border-top: 1px solid var(--rule);
-  }
-  .row:focus-visible {
-    outline: none;
   }
   .row strong {
     font-weight: 400;

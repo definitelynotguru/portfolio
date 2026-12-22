@@ -74,7 +74,7 @@ function measure() {
   stage = {
     width,
     height,
-    cell,
+    cell: Math.max(1, cell),
     x: Math.round(x),
     y: Math.round(y),
     sky: { width: skyWidth, height: skyHeight },
@@ -210,33 +210,47 @@ function read(row, { instant = false } = {}) {
 }
 
 const list = $('projects');
-list.addEventListener('pointerover', (e) => {
-  const row = e.target.closest('.row');
-  if (e.pointerType === 'mouse' && row) read(row);
-});
-list.addEventListener('pointerleave', (e) => {
-  if (e.pointerType === 'mouse') read(null);
-});
-list.addEventListener('focusin', (e) => {
-  if (e.target.matches(':focus-visible')) read(e.target, { instant: true });
-});
-list.addEventListener('focusout', (e) => {
-  if (!list.contains(e.relatedTarget)) read(null);
-});
+let hovered = null;
 
 /** On phones the row passing just below the pinned crow is the one being read. */
-function readByScroll() {
-  if (!stacked.matches) return;
+function rowBelowCrow() {
   const { bottom } = stageEl.getBoundingClientRect();
   const line = bottom + (innerHeight - bottom) * 0.35;
-  const row = rows.find((r) => {
-    const box = r.getBoundingClientRect();
+  return rows.find((row) => {
+    const box = row.getBoundingClientRect();
     return box.top <= line && line < box.bottom;
   });
-  read(row ?? null);
-  if (reducedMotion.matches) placeGuides(Infinity);
 }
-addEventListener('scroll', readByScroll, { passive: true });
+
+function choose(options) {
+  const focused = list.querySelector('.row:focus-visible');
+  const passing = stacked.matches ? rowBelowCrow() : null;
+  read(hovered ?? focused ?? passing ?? null, options);
+}
+
+list.addEventListener('pointerover', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  hovered = e.target.closest('.row');
+  choose();
+});
+list.addEventListener('pointerleave', () => {
+  hovered = null;
+  choose();
+});
+list.addEventListener('focusin', () => choose({ instant: true }));
+list.addEventListener('focusout', (e) => {
+  if (!list.contains(e.relatedTarget)) choose();
+});
+addEventListener(
+  'scroll',
+  () => {
+    if (!stacked.matches) return;
+    choose();
+    if (reducedMotion.matches) placeGuides(Infinity);
+  },
+  { passive: true },
+);
+stacked.addEventListener('change', () => choose());
 
 // ---------- Start
 

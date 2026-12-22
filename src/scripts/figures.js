@@ -10,9 +10,11 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function mount(canvas) {
   const isCrow = canvas.dataset.figure === 'crow';
   const grid = Number(canvas.dataset.grid ?? GRID);
-  const flock = createFlock(isCrow ? drawCrow : symbols[canvas.dataset.figure], grid);
+  const figure = isCrow ? drawCrow : symbols[canvas.dataset.figure];
+  const flock = createFlock(figure, grid);
   const gathers = grid === GRID;
   let request = 0;
+  let visible = false;
   let ctx;
 
   function paint(now) {
@@ -22,7 +24,12 @@ function mount(canvas) {
 
   function run() {
     cancelAnimationFrame(request);
-    if (reducedMotion.matches) return paint(STILL_MS);
+    if (reducedMotion.matches) {
+      flock.settle(figure);
+      paint(STILL_MS);
+      return;
+    }
+    if (!visible) return;
     const tick = (now) => {
       paint(now);
       if (isCrow || flock.flying) request = requestAnimationFrame(tick);
@@ -32,12 +39,17 @@ function mount(canvas) {
 
   if (gathers && !reducedMotion.matches) {
     flock.scatter(Array.from({ length: 300 }, () => ({ x: Math.random() * grid, y: Math.random() * grid, level: 0.2 })));
-    flock.fly(isCrow ? drawCrow : symbols[canvas.dataset.figure], performance.now(), 900);
+    flock.fly(figure, performance.now(), 900);
   }
   new ResizeObserver(() => {
     ctx = fitCanvas(canvas);
     run();
   }).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    run();
+  }).observe(canvas);
+  reducedMotion.addEventListener('change', run);
   document.addEventListener('themechange', run);
 }
 

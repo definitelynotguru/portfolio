@@ -1,4 +1,5 @@
 ---
+import content from '../content.json';
 import { page } from '../site';
 
 interface Props {
@@ -8,6 +9,7 @@ const { home = false } = Astro.props;
 const links = [
   ...(home ? [] : [{ label: 'Work', href: page('work') }]),
   { label: 'Open source', href: page('open-source') },
+  ...(content.writing.length ? [{ label: 'Writing', href: page('writing') }] : []),
   { label: 'About', href: page('about') },
   { label: 'Now', href: page('now') },
 ];
