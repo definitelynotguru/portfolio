@@ -1,4 +1,4 @@
-import { ink } from './raster.js';
+import { ink } from './ink.js';
 
 const TAU = Math.PI * 2;
 const rad = (deg) => (deg * Math.PI) / 180;

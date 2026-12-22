@@ -24,8 +24,3 @@ export function rasterize(draw, grid = GRID) {
   }
   return cells;
 }
-
-export const ink = (level) => {
-  const v = Math.round(level * 255);
-  return `rgb(${v} ${v} ${v})`;
-};

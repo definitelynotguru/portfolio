@@ -1,4 +1,4 @@
-import { ink } from './raster.js';
+import { ink } from './ink.js';
 
 const TAU = Math.PI * 2;
 

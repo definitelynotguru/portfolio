@@ -1,4 +1,6 @@
 ---
+import { symbols } from '../scripts/dots/symbols.js';
+
 interface Props {
   /** A project slug from symbols.js, or the flying crow. */
   figure: string;
@@ -6,6 +8,7 @@ interface Props {
   grid?: number;
 }
 const { figure, grid } = Astro.props;
+if (figure !== 'crow' && !(figure in symbols)) throw new Error(`symbols.js has no drawing for "${figure}"`);
 ---
 <canvas data-figure={figure} data-grid={grid} aria-hidden="true"></canvas>
 <script>

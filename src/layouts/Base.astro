@@ -26,7 +26,12 @@ const preview = new URL(page('og.png'), Astro.site);
     <meta name="theme-color" content="#09090c" />
     <script is:inline>
       (() => {
-        const theme = localStorage.getItem('theme') ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        // Storage is shared with every other site on this github.io origin, and can be blocked.
+        let theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch {}
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         document.documentElement.dataset.theme = theme;
         if (theme === 'light') document.querySelector('meta[name="theme-color"]').content = '#302db3';
       })();
