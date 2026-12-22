@@ -56,7 +56,7 @@
       ],
       "featured": true,
       "url": "https://github.com/definitelynotguru/gungnir",
-      "case_study": "Agents start every task from zero, so they re-run failed fixes and contradict old decisions. Gungnir keeps memory as markdown files with YAML frontmatter in scratch, journal, and codex layers under one git-versioned root. It validates provenance at write time as file excerpts with SHA-256 hashes or links to other entries, and verification is a logged state machine. Revisions chain instead of overwriting, and rollback walks to the first verified ancestor, deleting nothing. Search orders hits by verification bucket, resolves supersession chains, and reports coverage. The MCP server has 18 tools. Recall can use a local embedding model for semantic search, as an opt-in build feature. Conflict detection flags entries that disagree so a human can resolve them, and an audit view reads entries like git log, diff, and blame. The suite has 432 tests, including a 19-check accuracy bench and an MCP subprocess handshake.",
+      "case_study": "Agents start every task from zero, so they re-run failed fixes and contradict old decisions. Gungnir keeps memory as markdown files with YAML frontmatter in scratch, journal, and codex layers under one git-versioned root. It validates provenance at write time as file excerpts with SHA-256 hashes or links to other entries, and verification is a logged state machine.\n\nRevisions chain instead of overwriting, and rollback walks to the first verified ancestor, deleting nothing. Search orders hits by verification bucket, resolves supersession chains, and reports coverage.\n\nThe MCP server has 18 tools. Recall can use a local embedding model for semantic search, as an opt-in build feature. Conflict detection flags entries that disagree so a human can resolve them, and an audit view reads entries like git log, diff, and blame. The suite has 432 tests, including a 19-check accuracy bench and an MCP subprocess handshake.",
       "quote": "One spear, never misses"
     },
     {
@@ -71,7 +71,7 @@
         "Eval"
       ],
       "url": "https://github.com/definitelynotguru/ModelRouter",
-      "case_study": "A weekend project. I wanted an auto mode for a coding agent CLI, so I copied the shape of what commercial agents seem to do and wrote my own version. The TypeScript core turns the conversation history into signals, asks a small model to score a few fixed tiers, and picks one with a selector. Any tier scoring 0.7 or higher counts as viable and the cheapest viable tier wins. If none qualifies, the highest score wins. Turns with images zero out the tiers that can't take attachments, and the result is cached for the session. Everything runs on the client, with no routing service. A Python port of the selector and prompt builder runs offline with no network or API keys, so I can test routing without paying for classifier calls. It is not production code.",
+      "case_study": "A weekend project. I wanted an auto mode for a coding agent CLI, so I copied the shape of what commercial agents seem to do and wrote my own version.\n\nThe TypeScript core turns the conversation history into signals, asks a small model to score a few fixed tiers, and picks one with a selector. Any tier scoring 0.7 or higher counts as viable and the cheapest viable tier wins. If none qualifies, the highest score wins. Turns with images zero out the tiers that can't take attachments, and the result is cached for the session.\n\nEverything runs on the client, with no routing service. A Python port of the selector and prompt builder runs offline with no network or API keys, so I can test routing without paying for classifier calls. It is not production code.",
       "quote": "Cheapest model that can do the job"
     },
     {
@@ -87,7 +87,7 @@
       ],
       "featured": true,
       "url": "https://github.com/definitelynotguru/Recall",
-      "case_study": "The web app is the writing desk, a Next.js PWA on Vercel, and the Android app is what actually nudges you, built with Jetpack Compose, Room, and WorkManager against Postgres on Neon. A \"fetch reminders\" command scans a note for dates and time phrases, and detected reminders stay suggestions until you accept them. Notifications can be snoozed or completed from the shade, and clients sync with a dirty-upload model where the server applies ownership checks and last-writer-wins merging. I hashed passwords with bcrypt, rotated refresh tokens, and added Redis-backed rate limiting with an in-memory fallback.",
+      "case_study": "The web app is the writing desk, a Next.js PWA on Vercel, and the Android app is what actually nudges you, built with Jetpack Compose, Room, and WorkManager against Postgres on Neon.\n\nA \"fetch reminders\" command scans a note for dates and time phrases, and detected reminders stay suggestions until you accept them. Notifications can be snoozed or completed from the shade, and clients sync with a dirty-upload model where the server applies ownership checks and last-writer-wins merging.\n\nI hashed passwords with bcrypt, rotated refresh tokens, and added Redis-backed rate limiting with an in-memory fallback.",
       "quote": "Suggestions, not surprises"
     },
     {
@@ -103,7 +103,7 @@
       ],
       "featured": true,
       "url": "https://github.com/definitelynotguru/factory-autobyok",
-      "case_study": "Factory Droid accepts custom models through a settings.json, and writing that file by hand is fiddly. The page is one HTML file with no dependencies and no build step, hosted on GitHub Pages. Paste a provider API key, it fetches the provider's /models endpoint, you pick the models you want, and it emits JSON you copy into ~/.factory/settings.json. A merge box preserves existing plugins and trusted folders if you already have a settings file. Keys stay in the browser tab, the only network call is to the /models endpoint, and a manual paste path covers providers that block browser CORS.",
+      "case_study": "Factory Droid accepts custom models through a settings.json, and writing that file by hand is fiddly.\n\nThe page is one HTML file with no dependencies and no build step, hosted on GitHub Pages. Paste a provider API key, it fetches the provider's /models endpoint, you pick the models you want, and it emits JSON you copy into ~/.factory/settings.json. A merge box preserves existing plugins and trusted folders if you already have a settings file.\n\nKeys stay in the browser tab, the only network call is to the /models endpoint, and a manual paste path covers providers that block browser CORS.",
       "quote": "Keys stay in the tab"
     },
     {
@@ -118,7 +118,7 @@
         "Statistics"
       ],
       "url": "https://github.com/definitelynotguru/transfer-value-predictor",
-      "case_study": "The question is how much of a reported transfer fee can recent Premier League minutes, age, and position explain. The data is 694 transfers from Transfermarkt, split by date. 480 transfers before 2024-05-20 are for training and the 214 after are for testing. Cross-validation inside the training window picked a plain linear regression on log1p(fee) before the test set was scored. On the test set its mean absolute error is €11.20m, about €4m better than predicting the train mean, the train median, or the median by position, and a paired bootstrap interval excludes zero. It is still off by €11m on an average transfer, under-predicts 70% of test transfers, and misses some elite forwards by €45m to €65m. The README lists the five worst misses, and a follow-up written after the holdout is labelled as such so the headline numbers stay as first run.",
+      "case_study": "The question is how much of a reported transfer fee can recent Premier League minutes, age, and position explain.\n\nThe data is 694 transfers from Transfermarkt, split by date. 480 transfers before 2024-05-20 are for training and the 214 after are for testing. Cross-validation inside the training window picked a plain linear regression on log1p(fee) before the test set was scored.\n\nOn the test set its mean absolute error is €11.20m, about €4m better than predicting the train mean, the train median, or the median by position, and a paired bootstrap interval excludes zero.\n\nIt is still off by €11m on an average transfer, under-predicts 70% of test transfers, and misses some elite forwards by €45m to €65m. The README lists the five worst misses, and a follow-up written after the holdout is labelled as such so the headline numbers stay as first run.",
       "quote": "Better than the baselines, still wrong"
     },
     {
@@ -133,7 +133,7 @@
         "uinput"
       ],
       "url": "https://github.com/definitelynotguru/macro-daemon",
-      "case_study": "It replays the macro model of a commercial peripheral suite without the hardware: the event schema, pacing, repeat rules, and HID key codes. The original engine only runs on the device, so this is a reimplementation of its data model and timing with a virtual device in its place. Triggers come from evdev and keys are injected through uinput. A Rune editor edits the profiles, and a small MCP server lets an agent resolve key names, write hold timings, and validate a profile. The daemon package has 62 tests that run with no root access and no input devices.",
+      "case_study": "It replays the macro model of a commercial peripheral suite without the hardware: the event schema, pacing, repeat rules, and HID key codes. The original engine only runs on the device, so this is a reimplementation of its data model and timing with a virtual device in its place.\n\nTriggers come from evdev and keys are injected through uinput. A Rune editor edits the profiles, and a small MCP server lets an agent resolve key names, write hold timings, and validate a profile.\n\nThe daemon package has 62 tests that run with no root access and no input devices.",
       "quote": "No device needed to test it"
     },
     {
@@ -148,7 +148,7 @@
         "Lua"
       ],
       "url": "https://github.com/definitelynotguru/Lunex",
-      "case_study": "An educational remake of the Lua 5.2 core. Source goes through a lexer, a parser, and a bytecode compiler into a register VM. The playground shows the AST, the disassembly, and the locals while you step through. The second page is an 8-bit CPU with an assembler and a debugger for registers, flags, memory, and breakpoints, which works from the bottom up where the interpreter works from the top down. Tests run on vitest. It is not a drop-in replacement for PUC-Rio Lua. Coroutines are incomplete and Lua patterns are approximated with JavaScript regexes, and the README lists the gaps.",
+      "case_study": "An educational remake of the Lua 5.2 core. Source goes through a lexer, a parser, and a bytecode compiler into a register VM. The playground shows the AST, the disassembly, and the locals while you step through.\n\nThe second page is an 8-bit CPU with an assembler and a debugger for registers, flags, memory, and breakpoints, which works from the bottom up where the interpreter works from the top down.\n\nTests run on vitest. It is not a drop-in replacement for PUC-Rio Lua. Coroutines are incomplete and Lua patterns are approximated with JavaScript regexes, and the README lists the gaps.",
       "quote": "Not faster than LuaJIT, and says so"
     },
     {
@@ -162,7 +162,7 @@
         "adb",
         "MCP"
       ],
-      "case_study": "Run droidcast and it streams every online Android emulator to a browser tab, booting an AVD if none is running. The preview is live H.264 with an MJPEG fallback. The browser sends touch, pinch, keys, scroll, text, and rotation back through adb. The CLI can also find and tap a UI element by its text or id, wait for a screen, and set emulator state such as GPS, network, battery, and snapshots. An MCP server and a typed SDK expose the same controls to agents, and event logs can be recorded and replayed. The source is private.",
+      "case_study": "Run droidcast and it streams every online Android emulator to a browser tab, booting an AVD if none is running.\n\nThe preview is live H.264 with an MJPEG fallback. The browser sends touch, pinch, keys, scroll, text, and rotation back through adb.\n\nThe CLI can also find and tap a UI element by its text or id, wait for a screen, and set emulator state such as GPS, network, battery, and snapshots.\n\nAn MCP server and a typed SDK expose the same controls to agents, and event logs can be recorded and replayed. The source is private.",
       "quote": "npx serve, for emulators"
     }
   ],
@@ -195,6 +195,7 @@
       "what": "Fix: ShardedBatchSampler now returns after the unrandomized filtered scan, so it no longer reseeds Python's global random module.",
       "url": "https://github.com/lance-format/lance/pull/11323",
       "ref": "#11323",
+      "featured": true,
       "stars": 7434
     },
     {
@@ -202,6 +203,7 @@
       "what": "Fix: pair truncation now gives the longer input the character budget the shorter input did not use, instead of cutting both sides in half.",
       "url": "https://github.com/huggingface/text-embeddings-inference/pull/992",
       "ref": "#992",
+      "featured": true,
       "stars": 5160
     },
     {
@@ -223,6 +225,7 @@
       "what": "Fix: last_token and eos pooling in feature extraction now use the last attended token.",
       "url": "https://github.com/huggingface/transformers.js/pull/1964",
       "ref": "#1964",
+      "featured": true,
       "stars": 16487
     },
     {
@@ -230,6 +233,7 @@
       "what": "Runtime build returns an error when worker threads cannot be spawned.",
       "url": "https://github.com/tokio-rs/tokio/pull/8752",
       "ref": "#8752",
+      "featured": true,
       "stars": 34008
     },
     {
@@ -237,6 +241,7 @@
       "what": "Fix: mask_fill gradient is reduced to the broadcast input shape.",
       "url": "https://github.com/tracel-ai/burn/pull/6568",
       "ref": "#6568",
+      "featured": true,
       "stars": 16413
     },
     {
@@ -258,6 +263,7 @@
       "what": "Fix: but branch show --ai uses the configured AI model.",
       "url": "https://github.com/gitbutlerapp/gitbutler/pull/16745",
       "ref": "#16745",
+      "featured": true,
       "stars": 22086
     },
     {

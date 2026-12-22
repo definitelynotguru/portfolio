@@ -1,58 +1,65 @@
 ---
-import Base from '../layouts/Base.astro';
 import content from '../content.json';
-const { owner, about, community } = content;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+import DotText from '../components/DotText.astro';
+import Base from '../layouts/Base.astro';
+
+const { about, community, owner } = content;
+const stack = [
+  ['Languages', 'Python, Go, JavaScript, TypeScript, Rust, Lua, C++, Luau, C#, x86 Assembly, Kotlin, SQL, Bash, YAML, PHP, Java'],
+  ['Frontend', 'Next.js, TanStack, React, Tailwind CSS, SvelteKit, Astro, Jetpack Compose, PWA, Tauri, MapLibre, Electron'],
+  ['Backend', 'Node.js, PostgreSQL, Bun, PocketBase, MongoDB, Redis, Neon, SQLite, PostGIS'],
+  ['Infrastructure', 'Docker, Linux, Cloudflare, Grafana, Vercel'],
+  ['Workflow', 'OpenCode, Droid, Codex, Git, Alacritty, Cursor, VS Code'],
+];
 ---
-<Base title="About — Parth D" description={about} canvas={false}>
+<Base title="About" description={about}>
   <div class="page">
-    <div class="section-wrap">
-      <h2 class="section-title">About</h2>
-      <header class="page-head">
-        <a class="back" href={base}>index</a>
-        <h1>{owner.name}</h1>
-        <p class="lede">{owner.tagline}</p>
-      </header>
-    </div>
-    <div class="prose">
-      <p>{about}</p>
-      <p class="meta-row"><span>{owner.location}</span><span>{owner.available}</span></p>
-    </div>
-    <div class="section-wrap stack">
-      <h2 class="section-title">Community</h2>
-      <dl class="stack-list">
-        {community.map((c) => (
-          <div class="stack-row">
-            <dt>{c.label}</dt>
-            <dd>{c.what}</dd>
-          </div>
-        ))}
+    <h1><DotText text="About" /></h1>
+    <p class="about">{about}</p>
+    <dl class="facts second-column">
+      <div><dt class="label">Based in</dt><dd>{owner.location}</dd></div>
+      <div><dt class="label">Status</dt><dd>{owner.available}</dd></div>
+      {community.map((c) => <div><dt class="label">{c.label}</dt><dd>{c.what}</dd></div>)}
+    </dl>
+    <section class="columns">
+      <h2><DotText text="Tools" /></h2>
+      <dl class="stack">
+        {stack.map(([label, tools]) => <div><dt class="label quiet">{label}</dt><dd>{tools}</dd></div>)}
       </dl>
-    </div>
-    <div class="section-wrap stack">
-      <h2 class="section-title">Stack</h2>
-      <dl class="stack-list">
-        <div class="stack-row">
-          <dt>languages</dt>
-          <dd>Python, Go, JavaScript, TypeScript, Rust, Lua, C++, Luau, C#, x86 Assembly, Kotlin, SQL, Bash, YAML, PHP, Java</dd>
-        </div>
-        <div class="stack-row">
-          <dt>frontend</dt>
-          <dd>Next.js, TanStack, React, Tailwind CSS, SvelteKit, Astro, Jetpack Compose, PWA, Tauri, MapLibre, Electron</dd>
-        </div>
-        <div class="stack-row">
-          <dt>backend</dt>
-          <dd>Node.js, PostgreSQL, Bun, PocketBase, MongoDB, Redis, Neon, SQLite, PostGIS</dd>
-        </div>
-        <div class="stack-row">
-          <dt>infrastructure</dt>
-          <dd>Docker, Linux, Cloudflare, Grafana, Vercel</dd>
-        </div>
-        <div class="stack-row">
-          <dt>workflow</dt>
-          <dd>OpenCode, Droid, Codex, Git, Alacritty, Cursor, VS Code</dd>
-        </div>
-      </dl>
-    </div>
+    </section>
   </div>
 </Base>
+
+<style>
+  .about {
+    max-width: 30em;
+    margin-top: 24px;
+    font-size: clamp(22px, 2.6vw, 38px);
+    line-height: 1.28;
+    text-wrap: pretty;
+  }
+  .facts {
+    border-bottom: 1px solid var(--rule);
+  }
+  section {
+    margin-top: clamp(64px, 9vw, 130px);
+  }
+  h2 {
+    --pitch: var(--title);
+  }
+  .stack div {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 6px 24px;
+    padding-bottom: 32px;
+  }
+  .stack dd {
+    font-size: 19px;
+    text-wrap: pretty;
+  }
+  @media (max-width: 560px) {
+    .stack div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

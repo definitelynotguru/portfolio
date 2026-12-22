@@ -1,42 +1,138 @@
 ---
-import Base from '../../layouts/Base.astro';
 import content from '../../content.json';
+import DotFigure from '../../components/DotFigure.astro';
+import DotText from '../../components/DotText.astro';
+import Base from '../../layouts/Base.astro';
+import { page, paragraphs } from '../../site';
 
 export function getStaticPaths() {
-  return content.projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+  const { projects } = content;
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
 }
 
-const { project } = Astro.props;
-const items = content.projects;
-const next = items[(items.findIndex((p) => p.slug === project.slug) + 1) % items.length];
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const { project, next } = Astro.props;
 ---
-<Base title={`${project.title} — Parth D`} description={project.summary} canvas={false}>
-  <div class="page">
-    <div class="section-wrap">
-      <h2 class="section-title">Work</h2>
-      <header class="page-head">
-        <a class="back" href={`${base}work`}>work</a>
-        <h1>{project.title}</h1>
-        <p class="lede">{project.summary}</p>
-        <div class="meta-row">
-          <span>{project.role} · {project.year}</span>
-          <span class="tag-list">{project.tags.map((t) => <span class="tag-pill">{t}</span>)}</span>
+<Base title={project.title} description={project.summary}>
+  <article class="page">
+    <div class="figure">
+      <DotFigure figure={project.slug} />
+      <p class="quote">{project.quote}</p>
+    </div>
+    <div class="story">
+      <h1><DotText text={project.title} /></h1>
+      <p class="lede">{project.summary}</p>
+      <dl class="facts">
+        <div><dt class="label">Role</dt><dd>{project.role}, {project.year}</dd></div>
+        <div><dt class="label">Made with</dt><dd>{project.tags.join(', ')}</dd></div>
+        <div>
+          <dt class="label">Source</dt>
+          <dd>
+            {project.url
+              ? <a class="link" href={project.url} target="_blank" rel="noopener">{project.url.replace('https://github.com/', '')}</a>
+              : 'Private'}
+          </dd>
         </div>
-        {project.url && (
-          <p class="meta-row">
-            <a class="ext" href={project.url} target="_blank" rel="noopener noreferrer">{project.url.replace('https://', '')} ↗</a>
-          </p>
-        )}
-      </header>
+      </dl>
+      <div class="prose">
+        {paragraphs(project.case_study).map((text) => <p>{text}</p>)}
+      </div>
+      <a class="next" href={page(`work/${next.slug}`)}>
+        <span class="quiet">Next project</span>
+        <strong class="label">{next.title}</strong>
+      </a>
     </div>
-    <div class="prose">
-      <p>{project.case_study}</p>
-      <blockquote>{project.quote}</blockquote>
-    </div>
-    <div class="next">
-      <p class="kicker">Next</p>
-      <a href={`${base}work/${next.slug}`}>{next.title} →</a>
-    </div>
-  </div>
+  </article>
 </Base>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 40px clamp(40px, 7vw, 120px);
+    padding-top: clamp(32px, 5vw, 72px);
+    overflow: clip;
+  }
+  .figure {
+    position: sticky;
+    top: clamp(32px, 5vw, 72px);
+    align-self: start;
+    width: min(100%, 74svh);
+  }
+  /* The four guide lines from the homepage, at rest around the symbol. */
+  .figure::before,
+  .figure::after {
+    content: '';
+    position: absolute;
+    border: 0 solid var(--guide);
+    pointer-events: none;
+  }
+  .figure::before {
+    inset: 0 -100vw;
+    border-block-width: 1px;
+  }
+  .figure::after {
+    inset: -200vh 0;
+    border-inline-width: 1px;
+  }
+  .quote {
+    position: absolute;
+    left: 100%;
+    bottom: 0;
+    margin-left: 10px;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  /* Opaque out to the page edge, so the guide lines never run through text. */
+  .story {
+    position: relative;
+    margin: 1px calc(-1 * var(--edge)) 0 0;
+    padding: 16px var(--edge) 0 0;
+    background: var(--ground);
+  }
+  .facts {
+    margin-top: 32px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .facts dd {
+    overflow-wrap: anywhere;
+  }
+  .prose {
+    max-width: 62ch;
+    margin-top: 32px;
+    font-size: 18px;
+  }
+  .prose p + p {
+    margin-top: 1.1em;
+  }
+  .next {
+    display: inline-grid;
+    gap: 6px;
+    margin-top: 48px;
+  }
+  .next strong {
+    font-size: 30px;
+    font-weight: 400;
+    border-bottom: 2px solid var(--guide);
+    padding-bottom: 4px;
+  }
+  @media (max-width: 860px) {
+    .page {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .figure {
+      position: relative;
+      top: 0;
+      width: min(78vw, 44svh);
+    }
+    .figure::after {
+      bottom: -20px;
+    }
+  }
+</style>

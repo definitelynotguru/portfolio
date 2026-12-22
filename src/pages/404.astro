@@ -1,16 +1,26 @@
 ---
+import DotFigure from '../components/DotFigure.astro';
+import DotText from '../components/DotText.astro';
 import Base from '../layouts/Base.astro';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+import { page } from '../site';
 ---
-<Base title="Not found — Parth D" description="This page does not exist." canvas={false}>
+<Base title="Page not found" description="This page does not exist.">
   <div class="page">
-    <div class="section-wrap">
-      <h2 class="section-title">404</h2>
-      <header class="page-head">
-        <h1>Nothing here.</h1>
-        <p class="lede">The page is gone or never existed.</p>
-        <p class="meta-row"><a class="back" href={base}>back to index</a></p>
-      </header>
-    </div>
+    <div class="crow"><DotFigure figure="crow" /></div>
+    <h1><DotText text="Page not found" /></h1>
+    <p class="lede">The page moved or never existed.</p>
+    <a class="button" href={page()}>Go to the homepage</a>
   </div>
 </Base>
+
+<style>
+  .page {
+    padding-top: 0;
+  }
+  .crow {
+    width: min(100%, 56svh);
+  }
+  .button {
+    margin-top: 24px;
+  }
+</style>

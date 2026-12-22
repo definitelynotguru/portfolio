@@ -1,38 +1,39 @@
 ---
-import Base from '../../layouts/Base.astro';
 import content from '../../content.json';
+import DotText from '../../components/DotText.astro';
+import Base from '../../layouts/Base.astro';
+import { page, paragraphs } from '../../site';
+
+type Post = (typeof content.drafts)[number];
 
 export function getStaticPaths() {
-  return content.writing.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+  return (content.writing as Post[]).map((post) => ({ params: { slug: post.slug }, props: { post } }));
 }
 
-const { post } = Astro.props;
-const items = content.writing;
-const next = items[(items.findIndex((p) => p.slug === post.slug) + 1) % items.length];
-const paragraphs = post.body.split('\n\n');
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const { post } = Astro.props as { post: Post };
 ---
-<Base title={`${post.title} — Parth D`} description={post.dek} canvas={false}>
-  <div class="page">
-    <div class="section-wrap">
-      <h2 class="section-title">Writing</h2>
-      <header class="page-head">
-        <a class="back" href={`${base}writing`}>writing</a>
-        <h1>{post.title}</h1>
-        <p class="lede">{post.dek}</p>
-        <div class="meta-row">
-          <span>{post.date} · {post.status}</span>
-          <span class="tag-list">{post.tags.map((t) => <span class="tag-pill">{t}</span>)}</span>
-        </div>
-      </header>
-    </div>
+<Base title={post.title} description={post.dek}>
+  <article class="page">
+    <h1><DotText text={post.title} /></h1>
+    <p class="lede">{post.dek}</p>
+    <p class="quiet">{post.date}, {post.tags.join(', ')}</p>
     <div class="prose">
-      {paragraphs.map((para) => <p>{para}</p>)}
-      <blockquote set:html={post.quote} />
+      {paragraphs(post.body).map((text) => <p>{text}</p>)}
     </div>
-    <div class="next">
-      <p class="kicker">Next</p>
-      <a href={`${base}writing/${next.slug}`}>{next.title} →</a>
-    </div>
-  </div>
+    <a class="link" href={page('writing')}>All writing</a>
+  </article>
 </Base>
+
+<style>
+  .quiet {
+    margin-top: 14px;
+  }
+  .prose {
+    max-width: 62ch;
+    margin: clamp(36px, 5vw, 72px) 0 40px;
+    font-size: 18px;
+  }
+  .prose p + p {
+    margin-top: 1.1em;
+  }
+</style>

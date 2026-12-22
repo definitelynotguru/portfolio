@@ -1,0 +1,58 @@
+---
+import { stars } from '../site';
+
+interface Props {
+  items: { repo: string; what: string; url: string; ref: string; stars: number }[];
+}
+const { items } = Astro.props;
+---
+<ul>
+  {items.map((o) => (
+    <li>
+      <a href={o.url} target="_blank" rel="noopener">
+        <strong class="label">{o.repo}</strong>
+        <span class="quiet">{stars(o.stars)} stars, {o.ref}</span>
+      </a>
+      <p>{o.what}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    border-bottom: 1px solid var(--rule);
+  }
+  li {
+    padding: 18px 0 20px;
+    border-top: 1px solid var(--rule);
+  }
+  a {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 20px;
+  }
+  strong {
+    font-weight: 400;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    transition: text-decoration-color 160ms ease;
+  }
+  span {
+    font-variant-numeric: tabular-nums;
+  }
+  p {
+    max-width: 64ch;
+    margin-top: 10px;
+    text-wrap: pretty;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover strong {
+      text-decoration-color: currentColor;
+    }
+  }
+</style>

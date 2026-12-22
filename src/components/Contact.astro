@@ -1,0 +1,53 @@
+---
+import content from '../content.json';
+import { page } from '../site';
+import DotText from './DotText.astro';
+
+const { owner, socials } = content;
+const email = socials.find((s) => s.label === 'Email')!;
+const elsewhere = socials.filter((s) => s !== email);
+---
+<footer class="columns">
+  <h2><DotText text="Contact" /></h2>
+  <div>
+    <p>{owner.available}. Email is the quickest way to reach me.</p>
+    <a class="address" href={email.url}>{email.handle}</a>
+    <ul>
+      {elsewhere.map((s) => (
+        <li><a class="link" href={s.url} target="_blank" rel="me noopener">{s.label}</a></li>
+      ))}
+      <li><a class="link" href={page('index-of-everything')}>Index of everything</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  /* Opaque and raised so it covers the homepage guide lines, which are fixed on phones. */
+  footer {
+    position: relative;
+    z-index: 6;
+    background: var(--ground);
+    padding: clamp(64px, 11vw, 150px) var(--edge) var(--edge);
+  }
+  h2 {
+    --pitch: var(--title);
+  }
+  p {
+    font-size: var(--lede);
+    line-height: 1.35;
+  }
+  .address {
+    display: inline-block;
+    margin: 26px 0 40px;
+    font-size: clamp(25px, 3.6vw, 54px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    border-bottom: 2px solid var(--guide);
+    padding-bottom: 6px;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+</style>

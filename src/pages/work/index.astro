@@ -1,33 +1,77 @@
 ---
-import Base from '../../layouts/Base.astro';
 import content from '../../content.json';
-const { projects } = content;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const pad = (n: number) => String(n + 1).padStart(2, '0');
+import DotFigure from '../../components/DotFigure.astro';
+import DotText from '../../components/DotText.astro';
+import Base from '../../layouts/Base.astro';
+import { page } from '../../site';
 ---
-<Base title="Work — Parth D" description="Selected projects by Parth D." canvas={false}>
+<Base title="Work" description="Projects by Parth D.">
   <div class="page">
-    <div class="section-wrap">
-      <h2 class="section-title">Work</h2>
-      <header class="page-head">
-        <a class="back" href={base}>index</a>
-        <h1>Work</h1>
-        <p class="lede">Things I built and stand behind.</p>
-      </header>
-    </div>
-    <section class="menu-component">
-      <nav aria-label="All work">
-        <ul class="menu">
-          {projects.map((p, i) => (
-            <li>
-              <a class="menu-row" href={`${base}work/${p.slug}`}>
-                <span class="index">{pad(i)}</span>
-                <span class="title">{p.title}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </section>
+    <h1><DotText text="Work" /></h1>
+    <p class="lede">Things I built and stand behind.</p>
+    <ul>
+      {content.projects.map((p) => (
+        <li>
+          <a href={page(`work/${p.slug}`)}>
+            <div class="symbol"><DotFigure figure={p.slug} grid={40} /></div>
+            <h2 class="label">{p.title}</h2>
+            <p>{p.summary}</p>
+            <span class="quiet">{p.tags.join(', ')}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </Base>
+
+<style>
+  ul {
+    margin-top: clamp(36px, 5vw, 72px);
+    border-bottom: 1px solid var(--rule);
+  }
+  a {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 4fr) minmax(0, 6fr) minmax(0, 3fr);
+    gap: 6px var(--edge);
+    align-items: center;
+    padding: 20px 0;
+    border-top: 1px solid var(--rule);
+    transition: border-color 160ms ease;
+  }
+  h2 {
+    font-size: clamp(24px, 2.2vw, 32px);
+    font-weight: 400;
+  }
+  p {
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+  .lede {
+    max-width: none;
+  }
+  .quiet {
+    text-align: right;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      border-color: var(--guide);
+    }
+    a:hover h2 {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+    }
+  }
+  @media (max-width: 860px) {
+    a {
+      grid-template-columns: 88px minmax(0, 1fr);
+      align-items: start;
+    }
+    .symbol {
+      grid-row: 1 / 4;
+    }
+    .quiet {
+      text-align: left;
+    }
+  }
+</style>

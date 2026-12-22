@@ -1,0 +1,51 @@
+---
+// dot-font.json is Familjen Grotesk 700 sampled at 29px per em, as [x, y, length] runs of lit cells.
+import font from '../dot-font.json';
+
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+const glyphs = font.glyphs as unknown as Record<string, { advance: number; runs: [number, number, number][] }>;
+
+const words = text.split(' ').map((word) => {
+  let width = 0;
+  let d = '';
+  for (const char of word) {
+    const glyph = glyphs[char];
+    if (!glyph) throw new Error(`dot-font.json has no letter "${char}", used in "${text}"`);
+    for (const [x, y, length] of glyph.runs) d += `M${width + x} ${y + 0.4}h${length - 0.2}`;
+    width += glyph.advance;
+  }
+  return { d, width };
+});
+const longest = Math.max(...words.map((word) => word.width));
+---
+<span class="sr">{text}</span>
+<span class="dot-text" aria-hidden="true" style={`--longest: ${longest}`}>
+  {words.map(({ d, width }) => (
+    <svg viewBox={`0 0 ${width} ${font.rows}`} style={`--columns: ${width}`}><path d={d} /></svg>
+  ))}
+</span>
+
+<style>
+  .dot-text {
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 calc(7 * var(--pitch));
+    filter: var(--halo);
+  }
+  svg {
+    /* Shrinks in crisp steps when the longest word is wider than its column. */
+    --dot-size: min(var(--pitch), round(down, 100cqi / var(--longest), var(--dot-step)));
+    width: calc(var(--columns) * var(--dot-size));
+    overflow: visible;
+  }
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.8;
+    stroke-dasharray: 0.8 0.2;
+  }
+</style>

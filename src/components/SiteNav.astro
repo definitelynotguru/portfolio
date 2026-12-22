@@ -1,0 +1,90 @@
+---
+import content from '../content.json';
+import { page } from '../site';
+
+interface Props {
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const links = [
+  ...(home ? [] : [{ label: 'Work', href: page('work') }]),
+  { label: 'Open source', href: page('open-source') },
+  ...(content.writing.length ? [{ label: 'Writing', href: page('writing') }] : []),
+  { label: 'About', href: page('about') },
+  { label: 'Now', href: page('now') },
+];
+const here = Astro.url.pathname.replace(/\/$/, '');
+---
+<header class:list={['site-nav', { home, cut: home }]}>
+  {!home && <a class="name" href={page()}>Parth D</a>}
+  <nav aria-label="Site">
+    {links.map(({ label, href }) => (
+      <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>
+    ))}
+  </nav>
+  <button type="button" id="theme">
+    <span class="at-night">Switch to day</span><span class="at-day">Switch to night</span>
+  </button>
+</header>
+<script>
+  import '../scripts/theme.js';
+</script>
+
+<style>
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 16px;
+  }
+  .site-nav:not(.home) {
+    position: relative;
+    z-index: 2;
+    padding: calc(var(--edge) - 10px) var(--edge) 0;
+  }
+  nav {
+    display: flex;
+    gap: 16px;
+  }
+  .site-nav:not(.home) nav {
+    margin-left: auto;
+  }
+  a,
+  button {
+    padding: 10px 0;
+  }
+  .name {
+    font: 400 24px/1 var(--label);
+    font-variation-settings: var(--label-solid);
+  }
+  a[aria-current],
+  button {
+    background: linear-gradient(currentColor 0 0) 0 calc(100% - 9px) / 100% 1px no-repeat;
+  }
+  button {
+    border: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  :global([data-theme='dark']) .at-day,
+  :global([data-theme='light']) .at-night {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      background: linear-gradient(currentColor 0 0) 0 calc(100% - 9px) / 100% 1px no-repeat;
+    }
+    button:hover {
+      background-size: 100% 2px;
+    }
+  }
+  @media (max-width: 560px) {
+    .site-nav:not(.home) nav {
+      order: 1;
+      width: 100%;
+      margin: 0;
+    }
+  }
+</style>
