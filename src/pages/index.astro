@@ -1,128 +1,76 @@
 ---
-import Base from '../layouts/Base.astro';
-import Boot from '../components/Boot.astro';
 import content from '../content.json';
+import Contributions from '../components/Contributions.astro';
+import DotText from '../components/DotText.astro';
+import Opening from '../components/Opening.astro';
+import Base from '../layouts/Base.astro';
+import { page } from '../site';
 
-const { owner, now, projects, writing, socials, about } = content;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const pad = (n: number) => String(n + 1).padStart(2, '0');
-const elsewhereStep = pad(writing.length > 0 ? 4 : 3);
+const { now, opensource } = content;
 ---
-<Base title="Parth D" description={owner.tagline} canvas={true} bootGate={true}>
-  <Boot slot="overlay" />
-  <div class="about-component frame-corners">
-    <h2 class="section-title" data-step="01">About</h2>
-    <p class="typer-line" aria-live="polite"><span id="typer"></span><span class="cursor" id="typer-cursor" aria-hidden="true">_</span></p>
-    <p class="about-text">{about}</p>
+<Base home>
+  <Opening />
+  <div class="after">
+    <section class="upstream columns">
+      <div class="heading">
+        <h2><DotText text="Open source" /></h2>
+        <p class="lede">Fixes and docs merged into other people's projects.</p>
+        <a class="link" href={page('open-source')}>See all {opensource.length} contributions</a>
+      </div>
+      <Contributions items={opensource.filter((o) => o.featured)} />
+    </section>
+    <section class="now">
+      <h2><DotText text="Now" /></h2>
+      <p class="label quiet">{now.season}</p>
+      <ul>
+        {now.items.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
   </div>
-
-  <section class="menu-component">
-    <h2 class="section-title" data-step="02">Work</h2>
-    <nav aria-label="Work">
-      <ul class="menu">
-        {projects.map((p, i) => (
-          <li>
-            <a class="menu-row" href={`${base}work/${p.slug}`}>
-              <span class="index">{pad(i)}</span>
-              <span class="title">{p.title}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </section>
-
-  <section class="menu-component">
-    <h2 class="section-title" data-step="03">Open source</h2>
-    <nav aria-label="Open source">
-      <ul class="menu">
-        <li>
-          <a class="menu-row" href={`${base}open-source`}>
-            <span class="index">01</span>
-            <span class="title">Merged pull requests</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
-  </section>
-
-  {writing.length > 0 && (
-  <section class="menu-component">
-    <h2 class="section-title" data-step="04">Writing</h2>
-    <nav aria-label="Writing">
-      <ul class="menu">
-        {writing.map((p, i) => (
-          <li>
-            <a class="menu-row" href={`${base}writing/${p.slug}`}>
-              <span class="index">{pad(i)}</span>
-              <span class="title">{p.title}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </section>
-  )}
-
-  <section class="menu-component">
-    <h2 class="section-title" data-step={elsewhereStep}>Elsewhere</h2>
-    <nav aria-label="Elsewhere">
-      <ul class="menu">
-        {socials.map((s, i) => (
-          <li>
-            <a
-              class="menu-row"
-              href={s.url}
-              rel={s.url.startsWith('http') ? 'me noopener noreferrer' : 'me'}
-              target={s.url.startsWith('http') ? '_blank' : undefined}
-            >
-              <span class="index">{pad(i)}</span>
-              <span class="title">{s.label}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </section>
-
-  <script>
-    const words = ["Konnichiwa", "Namaste", "Hello", "Salut", "Hola", "Hey", "Ola", "Hi"];
-    const el = document.getElementById("typer");
-    const cursor = document.getElementById("typer-cursor");
-    const line = el ? el.closest(".typer-line") : null;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (el && !reduced) {
-      let wi = 0, ci = 0, deleting = false;
-      const TYPE_MS = 70, HOLD_MS = 2200, ERASE_MS = 30;
-      function tick() {
-        if (!el) return;
-        const word = words[wi];
-        if (!deleting) {
-          ci++;
-          el.textContent = word.slice(0, ci);
-          if (ci >= word.length) {
-            deleting = true;
-            setTimeout(tick, HOLD_MS);
-            return;
-          }
-          setTimeout(tick, TYPE_MS);
-        } else {
-          ci--;
-          el.textContent = word.slice(0, ci);
-          if (ci <= 0) {
-            deleting = false;
-            wi = (wi + 1) % words.length;
-            setTimeout(tick, TYPE_MS);
-            return;
-          }
-          setTimeout(tick, ERASE_MS);
-        }
-      }
-      tick();
-    } else if (el) {
-      el.textContent = "Hello";
-      if (cursor) cursor.classList.add("done");
-      if (line) line.classList.add("done");
-    }
-  </script>
 </Base>
+
+<style>
+  .after {
+    position: relative;
+    z-index: 6;
+    background: var(--ground);
+  }
+  .after h2 {
+    --pitch: var(--title);
+  }
+  .upstream {
+    padding: clamp(64px, 11vw, 150px) var(--edge) 0;
+  }
+  .heading {
+    position: sticky;
+    top: var(--edge);
+    align-self: start;
+  }
+  .lede {
+    max-width: 28ch;
+    margin-bottom: 20px;
+  }
+  .now {
+    padding: clamp(64px, 11vw, 150px) var(--edge) 0;
+  }
+  .now ul {
+    columns: 2;
+    column-gap: calc(var(--edge) * 2);
+    margin-top: 28px;
+    font-size: clamp(21px, 2.3vw, 34px);
+    line-height: 1.25;
+  }
+  .now li {
+    break-inside: avoid;
+    padding-bottom: 1.1em;
+    text-wrap: pretty;
+  }
+  @media (max-width: 860px) {
+    .heading {
+      position: static;
+    }
+    .now ul {
+      columns: 1;
+    }
+  }
+</style>

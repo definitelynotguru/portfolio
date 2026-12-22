@@ -1,0 +1,44 @@
+---
+interface Props {
+  items: { href: string; title: string; note: string }[];
+}
+const { items } = Astro.props;
+---
+<ul class="second-column">
+  {items.map(({ href, title, note }) => (
+    <li>
+      <a href={href}>
+        <strong class="label">{title}</strong>
+        <span class="quiet">{note}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    border-bottom: 1px solid var(--rule);
+  }
+  a {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2px 20px;
+    min-height: 52px;
+    padding: 8px 0;
+    border-top: 1px solid var(--rule);
+  }
+  strong {
+    font-weight: 400;
+  }
+  span {
+    overflow-wrap: anywhere;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover strong {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+  }
+</style>

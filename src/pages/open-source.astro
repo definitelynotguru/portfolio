@@ -1,34 +1,15 @@
 ---
-import Base from '../layouts/Base.astro';
 import content from '../content.json';
-const { opensource } = content;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const formatStars = (n: number) =>
-  n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n);
+import Contributions from '../components/Contributions.astro';
+import DotText from '../components/DotText.astro';
+import Base from '../layouts/Base.astro';
+
+const byStars = [...content.opensource].sort((a, b) => b.stars - a.stars);
 ---
-<Base title="Open source — Parth D" description="Merged pull requests and other contributions by Parth D." canvas={false}>
+<Base title="Open source" description="Merged open source contributions by Parth D, with a link to each pull request.">
   <div class="page">
-    <div class="section-wrap">
-      <h2 class="section-title">Open source</h2>
-      <header class="page-head">
-        <a class="back" href={base}>index</a>
-        <h1>Open source</h1>
-        <p class="lede">Pull requests that were merged, with a link to each one.</p>
-      </header>
-    </div>
-    <div class="section-wrap stack">
-      <dl class="stack-list">
-        {opensource.map((o) => (
-          <div class="stack-row">
-            <dt>{o.ref}</dt>
-            <dd>
-              <a class="ext" href={o.url} target="_blank" rel="noopener noreferrer">{o.repo} ↗</a><span class="repo-stars" title={`${o.stars.toLocaleString('en-US')} stars`}>★ {formatStars(o.stars)}</span>
-              <br />
-              {o.what}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+    <h1><DotText text="Open source" /></h1>
+    <p class="lede">{byStars.length} merged contributions to other people's projects, with a link to each pull request.</p>
+    <div class="second-column"><Contributions items={byStars} /></div>
   </div>
 </Base>

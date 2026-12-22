@@ -1,43 +1,24 @@
 ---
-import Base from '../layouts/Base.astro';
 import content from '../content.json';
+import DotText from '../components/DotText.astro';
+import LinkList from '../components/LinkList.astro';
+import Base from '../layouts/Base.astro';
+import { page } from '../site';
 
-// Uniform Entry registry: projects + writing as one searchable index.
-// One content.json import feeds every list; no per-kind conditionals.
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const entries = [
-  ...content.projects.map((p) => ({ kind: 'work', href: `${base}work/${p.slug}`, title: p.title, meta: p.year })),
-  { kind: 'open source', href: `${base}open-source`, title: 'Open source', meta: 'Merged PRs' },
-  ...content.writing.map((p) => ({ kind: 'writing', href: `${base}writing/${p.slug}`, title: p.title, meta: p.date })),
-  ...content.socials.map((s) => ({ kind: 'elsewhere', href: s.url, title: s.label, meta: s.handle })),
+const { projects, writing, socials, now, opensource } = content;
+const items = [
+  { href: page('about'), title: 'About', note: 'Page' },
+  { href: page('now'), title: 'Now', note: now.season },
+  { href: page('open-source'), title: 'Open source', note: `${opensource.length} contributions` },
+  ...projects.map((p) => ({ href: page(`work/${p.slug}`), title: p.title, note: `Project, ${p.year}` })),
+  ...writing.map((p: { slug: string; title: string; date: string }) => ({ href: page(`writing/${p.slug}`), title: p.title, note: p.date })),
+  ...socials.map((s) => ({ href: s.url, title: s.label, note: s.handle })),
 ];
-const pad = (n: number) => String(n + 1).padStart(2, '0');
 ---
-<Base title="Index of everything — Parth D" description="Every page, project, post, and profile in one list." canvas={false}>
+<Base title="Index of everything" description="Every page, project and profile in one list.">
   <div class="page">
-    <div class="section-wrap">
-      <h2 class="section-title">Index</h2>
-      <header class="page-head">
-        <a class="back" href={base}>index</a>
-        <h1>Index of everything</h1>
-        <p class="lede">Every entry on this site, in one list.</p>
-      </header>
-    </div>
-    <section class="menu-component">
-      <nav aria-label="Everything">
-        <ul class="menu">
-          <li><a class="menu-row" href={`${base}about`}><span class="index">{pad(0)}</span><span class="title">About</span></a></li>
-          <li><a class="menu-row" href={`${base}now`}><span class="index">{pad(1)}</span><span class="title">Now · {content.now.season}</span></a></li>
-          {entries.map((e, i) => (
-            <li>
-              <a class="menu-row" href={e.href}>
-                <span class="index">{pad(i + 2)}</span>
-                <span class="title">{e.title}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </section>
+    <h1><DotText text="Index of everything" /></h1>
+    <p class="lede">Every entry on this site, in one list.</p>
+    <LinkList items={items} />
   </div>
 </Base>
