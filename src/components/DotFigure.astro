@@ -1,0 +1,21 @@
+---
+interface Props {
+  /** A project slug from symbols.js, or the flying crow. */
+  figure: string;
+  /** Cells along each side. Fewer cells suit small figures. */
+  grid?: number;
+}
+const { figure, grid } = Astro.props;
+---
+<canvas data-figure={figure} data-grid={grid} aria-hidden="true"></canvas>
+<script>
+  import '../scripts/figures.js';
+</script>
+
+<style>
+  canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+</style>
