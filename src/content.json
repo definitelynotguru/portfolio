@@ -300,6 +300,90 @@
       "url": "https://github.com/0sec-labs/0security/pull/868",
       "ref": "#868",
       "stars": 1810
+    },
+    {
+      "repo": "0sec-labs/0security",
+      "what": "Fix: bash taint clears after realpath or readlink -f plus a prefix check.",
+      "url": "https://github.com/0sec-labs/0security/pull/1143",
+      "ref": "#1143",
+      "stars": 1810
+    },
+    {
+      "repo": "0sec-labs/0security",
+      "what": "Fix: --workers spends this command's --budget once and does not rerun a batch that hit its limit.",
+      "url": "https://github.com/0sec-labs/0security/pull/1144",
+      "ref": "#1144",
+      "stars": 1810
+    },
+    {
+      "repo": "0sec-labs/0security",
+      "what": "Run Windows extension processes in an AppContainer.",
+      "url": "https://github.com/0sec-labs/0security/pull/1145",
+      "ref": "#1145",
+      "stars": 1810
+    },
+    {
+      "repo": "0sec-labs/0security",
+      "what": "Add an advisory windows-latest leg for the engine and CLI unit tests.",
+      "url": "https://github.com/0sec-labs/0security/pull/1146",
+      "ref": "#1146",
+      "stars": 1810
+    },
+    {
+      "repo": "0sec-labs/0security",
+      "what": "Measure batch size 8, 12 and 16 against recall and cost.",
+      "url": "https://github.com/0sec-labs/0security/pull/1147",
+      "ref": "#1147",
+      "stars": 1810
+    },
+    {
+      "repo": "0sec-labs/0security",
+      "what": "Plan guardrail failures under tune-guardrail and print top fixes after a run.",
+      "url": "https://github.com/0sec-labs/0security/pull/1356",
+      "ref": "#1356",
+      "stars": 1810
+    },
+    {
+      "repo": "0sec-labs/0security",
+      "what": "Findings metrics by repository and cost per confirmed finding.",
+      "url": "https://github.com/0sec-labs/0security/pull/1357",
+      "ref": "#1357",
+      "stars": 1810
+    },
+    {
+      "repo": "0sec-labs/0security",
+      "what": "Fix: clean up killed Windows AppContainer runs and serialise ACL edits.",
+      "url": "https://github.com/0sec-labs/0security/pull/1359",
+      "ref": "#1359",
+      "stars": 1810
+    },
+    {
+      "repo": "0sec-labs/0security",
+      "what": "Keep team and access-token sessions in the session store.",
+      "url": "https://github.com/0sec-labs/0security/pull/1440",
+      "ref": "#1440",
+      "stars": 1810
+    },
+    {
+      "repo": "0sec-labs/0security",
+      "what": "Share sign-in state, replay cache and login counters through Postgres.",
+      "url": "https://github.com/0sec-labs/0security/pull/1441",
+      "ref": "#1441",
+      "stars": 1810
+    },
+    {
+      "repo": "0sec-labs/0security",
+      "what": "Fix: see team account and SCIM changes made on another replica.",
+      "url": "https://github.com/0sec-labs/0security/pull/1497",
+      "ref": "#1497",
+      "stars": 1810
+    },
+    {
+      "repo": "0sec-labs/0security",
+      "what": "Wire findings keys, collaboration and webhook secrets to the shared database.",
+      "url": "https://github.com/0sec-labs/0security/pull/1555",
+      "ref": "#1555",
+      "stars": 1810
     }
   ],
   "community": [
